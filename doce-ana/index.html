@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR" data-type="place" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doce Ana: bolos e doces por encomenda no América, Joinville</title>
+<meta name="description" content="Brigadeiros, cupcakes e bolos por encomenda no bairro América, em Joinville. Kits de festa, aniversários e casamentos, pedidos com 3 dias.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doce Ana: bolos e doces por encomenda no América, Joinville">
+<meta property="og:description" content="Brigadeiro a partir de R$ 2,80, bolos de festa e kits para aniversário no bairro América.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7c3d3">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,0..100,0..1;1,9..144,400..600,0..100,0..1&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f7c3d3; --p-surface: #f2aec3; --p-ink: #3a1610; --p-muted: #69403f;
+  --p-accent: #b0124c; --p-accent-ink: #f7c3d3; --p-action: #b0124c; --p-action-ink: #f7c3d3;
+  --p-inv-bg: #3a1610; --p-inv-surface: #46211c; --p-inv-ink: #f7c3d3; --p-inv-muted: #bb8b93;
+  --p-inv-accent: #f7c3d3; --p-inv-accent-ink: #3a1610; --p-inv-action: #f7c3d3; --p-inv-action-ink: #3a1610;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-axes: 'SOFT' 30, 'WONK' 0;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<style>
+  /* the concept strip: part of the fixed header, so --nav grows by its height */
+  :root { --strip: 34px; --nav: calc(72px + var(--strip)); }
+  @media (max-width: 639px) { :root { --strip: 40px; --nav: calc(56px + var(--strip)); } }
+  .nav { display: flex; flex-direction: column; }
+  .nav__bar { height: auto; flex: 1 1 auto; }
+  .concept { flex: none; height: var(--strip); display: flex; align-items: center; background: var(--p-inv-bg); color: var(--p-inv-ink); font-size: 13px; line-height: 16px; }
+  .concept p { margin: 0; }
+  .concept a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  .concept a:hover { text-decoration-thickness: 2px; }
+  .concept a { white-space: nowrap; }
+  .concept a:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 639px) { .concept { font-size: 12px; line-height: 16px; } .concept p { display: flex; flex-wrap: wrap; column-gap: 6px; } }
+  /* head rows: the h2 on the left line, its side line on the split line */
+  .head-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-3); align-items: end; margin-bottom: var(--head-gap, 56px); }
+  .head-row > :first-child { grid-column: 1 / span 6; margin: 0; }
+  .head-row > :last-child { grid-column: 7 / span 6; margin: 0; }
+  @media (max-width: 639px) { .head-row > :first-child, .head-row > :last-child { grid-column: 1 / -1; } }
+  /* the wordmark: a cherry in raspberry and the name in the italic serif */
+  .nav__logo { gap: 8px; }
+  .nav__logo .logo-mark { width: 26px; height: 26px; }
+  .nav__logo .logo-name { font: italic 500 27px/1 var(--font-display); font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -0.02em; }
+  .nav__logo .logo-name b { font-weight: 600; color: var(--accent); }
+  /* the type moment: the district set large */
+  .type-moment { margin: 0; font: var(--display-weight) clamp(48px, 7vw, 104px)/1.02 var(--font-display); letter-spacing: -0.03em; }
+  .type-moment a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size .35s ease; }
+  .type-moment a:hover { background-size: 100% 3px; }
+  #visit .visit-head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+  .note { color: var(--muted); font-size: var(--t-small); }
+  /* the offer: three groups, then the strip of four details */
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-7); }
+  .strip > a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--r-lg); }
+  .strip img, .orders img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .strip > a:hover img { transform: scale(1.03); }
+  @media (max-width: 639px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* orders: three kinds on span-4 */
+  .order { display: grid; gap: var(--s-3); align-content: start; transition: transform .25s ease; }
+  .order:hover { transform: translateY(-2px); }
+  .order .pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-lg); }
+  .order:hover .pic img { transform: scale(1.03); }
+  .order .rule { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-2); }
+  .order h3 { font: 500 20px/28px var(--font-text); margin: 0; }
+  .order p { margin: 0; font-size: 16px; line-height: 26px; color: var(--muted); }
+  .credits > summary::after { content: "Ver créditos"; }
+  .credits[open] > summary::after { content: "Ocultar"; }
+  @media (min-width: 640px) { [data-place="visit"] .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+  .hours dd { white-space: nowrap; }
+</style>
+</head>
+<body>
+<!-- type: place (confeitaria por encomenda)
+     deal: hero place (never dealt), nav nav-split, footer footer-columns, rhythm space, buttons arrow, mark: the client's
+     own cherry wordmark (brief asks for one), offer strip, place story (dropped: over 6 screens with the moment), type
+     moment address, rooms not used. palette: brand, strawberry-icing pink, raspberry and chocolate (the counter's own
+     colours). type fraunces. moments: picture-develops on the visit photograph (photo-chapters re-dealt: it ran the page to 9 screens). -->
+<header class="nav">
+  <div class="concept"><div class="wrap"><p>Projeto conceito: este negócio é um exemplo. <a href="https://wa.me/5547988178968">Quero um site assim</a></p></div></div>
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top" aria-label="Doce Ana, início">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M17 4c1 5-1 9-6 13" fill="none" stroke="#3a1610" stroke-width="2" stroke-linecap="round"/><path d="M17 4c3 1 7 1 9-2-2 4-5 5-9 2z" fill="#3a1610"/><circle cx="11" cy="21" r="8" fill="#b0124c"/><circle cx="8.5" cy="18.5" r="2" fill="#f7c3d3" opacity=".8"/></svg>
+      <span class="logo-name">Doce <b>Ana</b></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#vitrine">Vitrine</a></div>
+      <div class="nav__item"><a class="nav__link" href="#encomendas">Encomendas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Onde estamos</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contact">Fazer encomenda</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="Fileiras de brigadeiros e docinhos de chocolate em forminhas" style="--ly-pos: 50% 45%" fetchpriority="high" data-source="stand-in" data-subject="docinhos">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Bolos e doces por encomenda no América</h1>
+        <p class="hero__lead">Feitos no dia e entregues na sua festa. Brigadeiro a partir de R$ 2,80, em Joinville.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#contact">Fazer encomenda<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="visit-head">
+        <h2 id="visit-h">Onde estamos</h2>
+        <p class="type-moment"><a href="https://www.openstreetmap.org/search?query=Am%C3%A9rica%20Joinville">Bairro América, Joinville</a></p>
+      </div>
+      <div class="grid grid--top">
+        <div class="visit visit--card span-6">
+          <div class="visit__cols">
+            <div class="visit__col stack-4">
+              <address class="visit__address">Retirada no<br>bairro América</address>
+              <a class="link" href="https://www.openstreetmap.org/search?query=Am%C3%A9rica%20Joinville">Ver no mapa</a>
+            </div>
+            <div class="visit__col">
+              <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt data-days="tue-fri">Terça a sexta</dt><dd>9h às 18h</dd><dt data-days="sat">Sábado</dt><dd>9h às 14h</dd><dt data-days="sun,mon">Domingo e segunda</dt><dd>Fechado</dd></dl>
+            </div>
+          </div>
+          <ul class="visit__rows">
+            <li><span>Encomendas</span><span data-assumed>Com 3 dias de antecedência</span></li>
+          </ul>
+          <p class="note">Horários de exemplo.</p>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" data-moment="picture-develops" style="--pl-r: 1.3333; --pos: 50% 40%"><img src="img/mesa.webp" alt="Cupcakes rosa e brancos sobre uma bancada de madeira com sacos de confeitar" loading="lazy" data-source="stand-in" data-subject="a bancada"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vitrine" style="--hm: 2" aria-labelledby="vitrine-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="vitrine-h">Doces e preços</h2><p class="note">Preços de exemplo. <a class="link" href="#encomendas">Ver encomendas</a></p></div>
+      <div class="grid grid--top">
+        <div class="span-4">
+          <p class="t-label">Docinhos, por unidade</p>
+          <ul class="rows">
+            <li><span class="rows__name">Brigadeiro tradicional</span><span class="rows__value">R$ 2,80</span></li>
+            <li><span class="rows__name">Brigadeiro de pistache</span><span class="rows__value" data-assumed>R$ 3,90</span></li>
+            <li><span class="rows__name">Beijinho de coco</span><span class="rows__value" data-assumed>R$ 2,80</span></li>
+            <li><span class="rows__name">Bicho de pé</span><span class="rows__value" data-assumed>R$ 2,80</span></li>
+          </ul>
+        </div>
+        <div class="span-4">
+          <p class="t-label">Cupcakes e fatias</p>
+          <ul class="rows">
+            <li><span class="rows__name">Cupcake de morango</span><span class="rows__value" data-assumed>R$ 9,50</span></li>
+            <li><span class="rows__name">Fatia de bolo de chocolate</span><span class="rows__value" data-assumed>R$ 14,90</span></li>
+            <li><span class="rows__name">Brownie com nozes</span><span class="rows__value" data-assumed>R$ 8,50</span></li>
+            <li><span class="rows__name">Pão de mel</span><span class="rows__value" data-assumed>R$ 7,90</span></li>
+          </ul>
+        </div>
+        <div class="span-4">
+          <p class="t-label">Bolos inteiros</p>
+          <ul class="rows">
+            <li><span class="rows__name">Chocolate, 1 kg</span><span class="rows__value" data-assumed>R$ 89</span></li>
+            <li><span class="rows__name">Ninho com morango, 1 kg</span><span class="rows__value" data-assumed>R$ 98</span></li>
+            <li><span class="rows__name">Red velvet, 1 kg</span><span class="rows__value" data-assumed>R$ 105</span></li>
+            <li><span class="rows__name">Naked cake, 1,5 kg</span><span class="rows__value" data-assumed>R$ 140</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="strip">
+        <a href="#encomendas" aria-label="Encomendar brigadeiros"><img src="img/brigadeiro.webp" alt="Brigadeiros de chocolate com granulado, um deles partido ao meio" loading="lazy" data-source="stand-in" data-subject="brigadeiro"></a>
+        <a href="#encomendas" aria-label="Encomendar cupcakes"><img src="img/cupcake.webp" alt="Cupcake com cobertura rosa em forminha rosa" loading="lazy" style="object-position: 50% 60%" data-source="stand-in" data-subject="cupcake"></a>
+        <a href="#encomendas" aria-label="Encomendar bolo de chocolate"><img src="img/bolo.webp" alt="Fatia de bolo de chocolate em camadas num prato branco" loading="lazy" style="object-position: 50% 62%" data-source="stand-in" data-subject="bolo"></a>
+        <a href="#encomendas" aria-label="Encomendar docinhos finos"><img src="img/docinhos.webp" alt="Bandeja com docinhos finos de chocolate em forminhas douradas" loading="lazy" data-source="stand-in" data-subject="docinhos"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="encomendas" style="--hm: 2" aria-labelledby="encomendas-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="encomendas-h">Encomendas para festas</h2><p class="note">Pedidos com 3 dias de antecedência.</p></div>
+      <div class="grid grid--top orders">
+        <a class="order span-4" href="#contact">
+          <span class="pic"><img src="img/aniversario.webp" alt="Mãos acendendo velas num bolo de aniversário branco com morangos" loading="lazy" style="object-position: 50% 65%" data-source="stand-in" data-subject="bolo de aniversário"></span>
+          <span class="rule"><span class="t-label">Aniversário</span><h3>Bolo de aniversário</h3><p>De 1 a 3 kg, recheio à sua escolha e topo com o nome. A partir de <span data-assumed>R$ 89</span>.</p><span class="link">Encomendar bolo</span></span>
+        </a>
+        <a class="order span-4" href="#contact">
+          <span class="pic"><img src="img/kit.webp" alt="Cupcakes com cobertura rosa e cereja num prato branco" loading="lazy" style="object-position: 50% 55%" data-source="stand-in" data-subject="kit festa"></span>
+          <span class="rule"><span class="t-label">Kit festa</span><h3>Kit festa para 20 pessoas</h3><p>Bolo de 1 kg, 50 docinhos e 10 cupcakes, prontos para a mesa. A partir de <span data-assumed>R$ 249</span>.</p><span class="link">Encomendar kit festa</span></span>
+        </a>
+        <a class="order span-4" href="#contact">
+          <span class="pic"><img src="img/casamento.webp" alt="Bolo de casamento branco de três andares com rosas vermelhas e brancas" loading="lazy" data-source="stand-in" data-subject="bolo de casamento"></span>
+          <span class="rule"><span class="t-label">Casamento</span><h3>Bolo e doces de casamento</h3><p>Bolo de andares e mesa de doces finos. Mande a data, o local e o número de convidados.</p><span class="link">Pedir orçamento</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Faça sua encomenda</h2><p class="t-lead">Conte a data, o tamanho e o sabor. Respondemos no mesmo dia.</p></div>
+        <a class="btn btn--primary" href="mailto:encomendas@doceana.example?subject=Encomenda">Fazer encomenda<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="img/fim.webp" alt="Três cupcakes com cobertura branca e cereja sobre uma mesa com confeitos" loading="lazy" style="--pos: 50% 55%" data-source="stand-in" data-subject="cupcakes"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="Doce Ana, início">
+            <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M17 4c1 5-1 9-6 13" fill="none" stroke="#3a1610" stroke-width="2" stroke-linecap="round"/><path d="M17 4c3 1 7 1 9-2-2 4-5 5-9 2z" fill="#3a1610"/><circle cx="11" cy="21" r="8" fill="#b0124c"/><circle cx="8.5" cy="18.5" r="2" fill="#f7c3d3" opacity=".8"/></svg>
+            <span class="logo-name">Doce <b>Ana</b></span>
+          </a>
+          <p class="footer__lede">Bolos e doces por encomenda no bairro América, em Joinville.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>Onde estamos</h3><ul><li><a href="https://www.openstreetmap.org/search?query=Am%C3%A9rica%20Joinville">Bairro América, Joinville</a></li><li><a href="#visit">Horários</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Navegue</h3><ul><li><a href="#vitrine">Doces e preços</a></li><li><a href="#encomendas">Encomendas</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Site</h3><ul><li><a href="https://wa.me/5547988178968">Quero um site assim</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Doce Ana, projeto conceito de Luiz Vinicius</span>
+        <details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Ediglecio Lêla (docinhos e brigadeiros), Jr R (bancada), Felippe Lopes (brigadeiro), Naz Khan (cupcake), Will Echols (fatia de bolo), Jonathan Borba (docinhos finos), Alexander Mass (aniversário), Sara Cervera (cupcakes), David Holifield (casamento), no Unsplash, sob a Licença Unsplash.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="#contact">Fazer encomenda</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

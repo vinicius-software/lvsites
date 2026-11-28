@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
   /* Luiz Vinicius: blue cobalt + signal yellow + WhatsApp green, from the approved Facebook art */
-  :root{--blue:#2340D8;--blue-d:#1A30A8;--ink:#121633;--muted:#5B6075;--yellow:#FFD43B;--green:#25D366;--paper:#F4F6FF;--line:#E3E7F5;--r:20px}
+  :root{--blue:#2340D8;--blue-d:#1A30A8;--ink:#121633;--muted:#5B6075;--yellow:#FFD43B;--green:#25D366;--paper:#EEF1FF;--line:#E3E7F5;--r:20px}
   *{box-sizing:border-box;margin:0;min-width:0}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
   body{font:17px/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
@@ -35,13 +35,13 @@
   .wa-ic{width:22px;height:22px;flex:none}
 
   /* nav */
-  header{position:sticky;top:0;z-index:20;background:rgba(35,64,216,.96);backdrop-filter:saturate(1.2);color:#fff}
+  header{position:sticky;top:0;z-index:20;background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line),0 6px 20px rgba(18,22,51,.06)}
   .nav{display:flex;align-items:center;gap:28px;height:72px}
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Archivo Black";font-size:20px}
-  .logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--yellow);color:var(--blue);font-size:15px;font-weight:400}
+  .logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:var(--yellow);font-size:15px;font-weight:400}
   .nav nav{display:flex;gap:24px;margin-left:auto}
   .nav nav a{text-decoration:none;font-weight:500;opacity:.9;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s}
-  .nav nav a:hover{background-size:100% 2px;opacity:1}
+  .nav nav a:hover{background-size:100% 2px;opacity:1;color:var(--blue)}
   .nav .btn{padding:10px 18px;font-size:15px;box-shadow:none;gap:0}
   @media(max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
   @media(max-width:520px){.nav .btn .full{display:none}.logo{font-size:17px}}

@@ -6,6 +6,18 @@
 <title>Luiz Vinicius: landing pages para pequenos negócios em Joinville</title>
 <meta name="description" content="Landing pages para barbearias, lojas, confeitarias e quem presta serviço. Pronto pro celular, com botão de WhatsApp. A partir de R$ 99,90.">
 <meta name="theme-color" content="#2340D8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Luiz Vinicius Sites">
+<meta property="og:title" content="Seu negócio merece um site de verdade | Luiz Vinicius">
+<meta property="og:description" content="Sites para barbearias, confeitarias, lojas e prestadores de serviço em Joinville. Pronto pro celular, com botão de WhatsApp. A partir de R$ 99,90.">
+<meta property="og:url" content="https://vinicius-software.github.io/">
+<meta property="og:image" content="https://vinicius-software.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seu negócio merece um site de verdade: exemplos de sites no celular, a partir de R$ 99,90">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vinicius-software.github.io/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232340D8'/%3E%3Ctext x='16' y='22' font-family='Arial Black,Arial' font-weight='900' font-size='15' fill='%23FFD43B' text-anchor='middle'%3ELV%3C/text%3E%3C/svg%3E">
 <style>
 @font-face {
@@ -129,6 +141,18 @@
   .ex.nav1{background:#0e3b2e;color:#f4ead5}.ex.nav1 .tag{background:#d4a64a;color:#0e3b2e}.ex.nav1 p{color:#c9cdb8}
   .ex.doce{background:#f7c3d3;color:#3a1610}.ex.doce .tag{background:#b0124c;color:#fff}.ex.doce p{color:#69403f}
   @media(max-width:860px){.ex{grid-template-columns:1fr}.ex .shot{padding:24px 0 0 24px;order:2}.ex .info{padding:28px}}
+
+  /* about */
+  .about{background:var(--ink);color:#fff}
+  .about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+  .me{position:relative;max-width:420px;width:100%}
+  .me::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:28px;background:var(--blue)}
+  .me img{position:relative;border-radius:28px;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+  .about .eyebrow{color:var(--yellow)}
+  .about .lead{color:rgba(255,255,255,.82)}
+  .about-list{list-style:none;padding:0;display:grid;gap:12px;margin:28px 0 34px;font-weight:500}
+  .about-list li::before{content:"✓";color:var(--yellow);font-weight:700;margin-right:10px}
+  @media(max-width:860px){.about .wrap{grid-template-columns:1fr;gap:56px}.me{max-width:min(340px,calc(100% - 22px))}}
 
   /* steps */
   .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;counter-reset:s}
@@ -258,6 +282,23 @@
           <div class="info"><span class="tag">Confeitaria</span><h3>Doce Ana</h3><p>Vitrine de doces com preço, tipos de encomenda e botão para pedir.</p><span class="go">Abrir o site</span></div>
           <div class="shot"><img src="img/doce-desk.webp" alt="Página inicial da Doce Ana no computador" width="1200" height="750" loading="lazy"></div>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="quem-faz" class="about" aria-labelledby="me-h">
+    <div class="wrap">
+      <div class="me"><img src="img/luiz.webp" alt="Luiz Vinicius, sorrindo, de terno azul" width="560" height="700" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Quem faz</p>
+        <h2 id="me-h">Prazer, eu sou o Luiz.</h2>
+        <p class="lead">Sou de Joinville, estudo Engenharia de Software e crio sites para pequenos negócios da cidade. Você fala direto comigo, do primeiro oi até o site no ar.</p>
+        <ul class="about-list">
+          <li>Atendimento direto comigo, sem intermediário</li>
+          <li>Atendo pessoalmente em Joinville, se você preferir</li>
+          <li>Resposta rápida pelo WhatsApp</li>
+        </ul>
+        <a class="btn btn-wa" href="https://wa.me/5547988178968?text=Oi%20Luiz!%20Quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio.">Falar com o Luiz</a>
       </div>
     </div>
   </section>

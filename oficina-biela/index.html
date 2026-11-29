@@ -80,6 +80,16 @@
   #visit .visit--card { --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --card: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --accent: var(--p-inv-accent); --line: color-mix(in oklab, var(--p-inv-ink) 16%, transparent); --line-strong: color-mix(in oklab, var(--p-inv-ink) 30%, transparent); color: var(--ink); background: var(--bg); border-radius: var(--r-lg); padding: var(--s-7); }
   @media (max-width: 1023px) { #visit .visit--card { padding: var(--s-5); } }
   #agendar .form-panel { border-top: 4px solid var(--p-accent); }
+  /* sizing to content: sections end where their content ends (the client found the screen-tall empty grounds odd);
+     the photo-chapters section keeps the height its moment sets */
+  main > section.section:not(.hero):not([data-moment]), footer.closing { height: auto !important; min-height: 0 !important; padding: 112px 0 120px; }
+  main > section.section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto; }
+  @media (max-width: 639px) { main > section.section:not(.hero):not([data-moment]), footer.closing { padding: 72px 0 80px; } }
+  #servicos, #agendar { padding-bottom: 128px; }
+  /* the hero: the photograph takes what the words leave of the first screen */
+  .hero--place { --photo: max(360px, calc(100svh - var(--nav) - 240px)); }
+  @media (max-width: 1023px) { .hero--place { --photo: min(56vw, 46svh); } }
+  footer.closing .close__word { margin-top: 48px; }
 </style>
 </head>
 <body>

@@ -29,7 +29,7 @@
   --p-inv-accent: #c2501b; --p-inv-accent-ink: #ffffff; --p-inv-action: #c2501b; --p-inv-action-ink: #ffffff;
   --font-display: "Work Sans", system-ui, sans-serif;
   --font-text: "Work Sans", system-ui, sans-serif;
-  --display-weight: 400;
+  --display-weight: 500;
   --display-tracking: -0.025em;
 }
 </style>
@@ -72,7 +72,14 @@
   .credits[open] > summary::after { content: "Ocultar"; }
   @media (min-width: 640px) { [data-place="visit"] .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
   .hours dd { white-space: nowrap; }
-  .close__word { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .close__word { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-accent); }
+  /* contrast: workshop orange on labels and prices, the services on the concrete band, the close on the dark ground */
+  .t-label { color: #9a3c10; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .rows__value { font-weight: 600; }
+  #servicos .rows li { border-color: color-mix(in oklab, var(--ink) 18%, transparent); }
+  #visit .visit--card { --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --card: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); --accent: var(--p-inv-accent); --line: color-mix(in oklab, var(--p-inv-ink) 16%, transparent); --line-strong: color-mix(in oklab, var(--p-inv-ink) 30%, transparent); color: var(--ink); background: var(--bg); border-radius: var(--r-lg); padding: var(--s-7); }
+  @media (max-width: 1023px) { #visit .visit--card { padding: var(--s-5); } }
+  #agendar .form-panel { border-top: 4px solid var(--p-accent); }
 </style>
 </head>
 <body>
@@ -162,7 +169,7 @@
     </div>
   </section>
 
-  <section class="section" id="servicos" aria-labelledby="servicos-h">
+  <section class="section ground-surface" id="servicos" aria-labelledby="servicos-h">
     <div class="wrap">
       <div class="head-row"><h2 id="servicos-h">Serviços e preços da oficina</h2><p class="note">Preços de exemplo, mão de obra para carros de passeio.</p></div>
       <div class="grid grid--top">
@@ -250,7 +257,7 @@
   </section>
 </main>
 
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--visit ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">

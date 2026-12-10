@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" data-type="place" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gota Lava Car: lavação de carros no Glória, Joinville</title>
+<meta name="description" content="Lava car no bairro Glória, em Joinville. Lavação simples, completa, higienização interna e enceramento, de segunda a sábado. Chame no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gota Lava Car: lavação de carros no Glória, Joinville">
+<meta property="og:description" content="Lavação simples, completa e higienização interna, de segunda a sábado no Glória.">
+<meta property="og:image" content="img/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1e2a">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<style>
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/archivoblack-v23-HTxqL289NzCGg4MzN6KJ7eW6CYyF_g.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(../fonts/dmsans-v17-rP2Hp2ywxg089UriCZOIHQ.woff2) format('woff2');
+}
+</style>
+<link rel="stylesheet" href="../barbearia-navalha/assets/system.css">
+<link rel="stylesheet" href="../barbearia-navalha/assets/motion/motion.css">
+<link rel="stylesheet" href="../barbearia-navalha/assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #eef4f5; --p-surface: #dde9ec; --p-ink: #0b1e2a; --p-muted: #4e6470;
+  --p-accent: #0a7f92; --p-accent-ink: #ffffff; --p-action: #0a7f92; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b1e2a; --p-inv-surface: #13303f; --p-inv-ink: #eef4f5; --p-inv-muted: #9fb4bd;
+  --p-inv-accent: #5fd3e0; --p-inv-accent-ink: #0b1e2a; --p-inv-action: #5fd3e0; --p-inv-action-ink: #0b1e2a;
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-text: "DM Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<style>
+  /* the concept strip: part of the fixed header, so --nav grows by its height */
+  :root { --strip: 34px; --nav: calc(72px + var(--strip)); }
+  @media (max-width: 639px) { :root { --strip: 54px; --nav: calc(56px + var(--strip)); } }
+  .nav { display: flex; flex-direction: column; }
+  .nav__bar { height: auto; flex: 1 1 auto; }
+  .concept { flex: none; height: var(--strip); display: flex; align-items: center; background: var(--p-inv-bg); color: var(--p-inv-ink); font-size: 13px; line-height: 16px; }
+  .concept p { margin: 0; }
+  .concept a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .concept a:hover { text-decoration-thickness: 2px; }
+  .concept a:focus-visible { outline: 2px solid var(--p-inv-ink); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 639px) { .concept { font-size: 12px; line-height: 16px; } .concept p { display: flex; flex-wrap: wrap; column-gap: 6px; } }
+  /* head rows: the h2 on the left line, its side line on the split line */
+  .head-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-3); align-items: end; margin-bottom: 56px; }
+  .head-row > :first-child { grid-column: 1 / span 6; margin: 0; }
+  .head-row > :last-child { grid-column: 7 / span 6; margin: 0; }
+  @media (max-width: 639px) { .head-row > :first-child, .head-row > :last-child { grid-column: 1 / -1; } .head-row { margin-bottom: 32px; } }
+  /* the wordmark: a drop in teal beside the name */
+  .nav__logo .logo-mark { width: 24px; height: 24px; color: var(--accent); }
+  .nav__logo .logo-name { font-family: var(--font-display); font-size: 21px; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
+  .nav__logo .logo-name span { color: var(--accent); }
+  .note { color: var(--muted); font-size: var(--t-small); }
+  /* services: four cards, each with what is done and how long it takes */
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .svc { background: var(--p-surface); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 10px; align-content: start; transition: transform .25s ease; }
+  .svc:hover { transform: translateY(-2px); }
+  .svc__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .svc h3 { font: 400 22px/1.15 var(--font-display); letter-spacing: -0.01em; margin: 0; }
+  .svc__time { font-size: 13px; font-weight: 600; color: var(--p-accent); white-space: nowrap; }
+  .svc p { margin: 0; color: var(--muted); }
+  .svc ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; }
+  .svc li { padding-left: 22px; position: relative; }
+  .svc li::before { content: ""; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--p-accent); opacity: .85; }
+  .svc--feature { background: var(--p-inv-bg); color: var(--p-inv-ink); }
+  .svc--feature p { color: var(--p-inv-muted); }
+  .svc--feature .svc__time { color: var(--p-inv-accent); }
+  .svc--feature li::before { background: var(--p-inv-accent); }
+  .svc h3 { hyphens: none; -webkit-hyphens: none; }
+  @media (max-width: 639px) { .services { grid-template-columns: 1fr; } .svc { padding: 22px; } .svc__top { flex-direction: column; align-items: flex-start; gap: 4px; } }
+  /* photos: one wide, two stacked */
+  .shots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: var(--gutter); }
+  .shots > figure { margin: 0; overflow: hidden; border-radius: var(--r-lg); }
+  .shots img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .shots > figure:hover img { transform: scale(1.03); }
+  .shots > figure:nth-child(1) { grid-column: span 7; grid-row: span 2; aspect-ratio: 4 / 5; }
+  .shots > figure:nth-child(2), .shots > figure:nth-child(3) { grid-column: span 5; min-height: 0; }
+  @media (max-width: 639px) {
+    .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+    .shots > figure:nth-child(1) { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+    .shots > figure:nth-child(2), .shots > figure:nth-child(3) { grid-column: span 1; aspect-ratio: 1; }
+  }
+  .credits > summary::after { content: "Ver créditos"; }
+  .credits[open] > summary::after { content: "Ocultar"; }
+  @media (min-width: 640px) { [data-place="visit"] .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+  .hours dd { white-space: nowrap; }
+  /* sections and footer sized to their content */
+  main > section.section:not(.hero), footer.closing { height: auto !important; min-height: 0 !important; padding: 112px 0 112px; }
+  main > section.section:not(.hero) > .wrap, footer.closing > .wrap { height: auto; }
+  @media (max-width: 639px) { main > section.section:not(.hero), footer.closing { padding: 72px 0 72px; } }
+  footer.closing { padding-bottom: 56px !important; }
+  footer.closing .close__word { margin-top: 48px; color: var(--p-inv-accent); }
+  .wa-ico { width: 18px; height: 18px; flex: none; }
+</style>
+</head>
+<body>
+<!-- Exemplo do pacote Essencial (R$ 99,90): uma página com serviços, fotos, endereço, horários e botão de WhatsApp.
+     Sem tabela de preços, sem formulário, sem galeria extra: o que o Essencial entrega, bem feito. -->
+<header class="nav">
+  <div class="concept"><div class="wrap"><p>Site de exemplo (pacote Essencial, R$&nbsp;99,90). <a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-lava-car-gota-topo" href="https://wa.me/5547988178968?text=Oi!%20Vi%20o%20exemplo%20do%20lava%20car%20e%20quero%20um%20site%20assim.">Quero o meu</a></p></div></div>
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top" aria-label="Gota Lava Car, início">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.5c4.4 5.6 8 10.1 8 14.3a8 8 0 0 1-16 0c0-4.2 3.6-8.7 8-14.3z"/></svg>
+      <span class="logo-name">Gota <span>Lava Car</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#servicos">Serviços</a></div>
+      <div class="nav__item"><a class="nav__link" href="#fotos">Fotos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Onde estamos</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" data-umami-event="WhatsApp" data-umami-event-botao="exemplo-lava-car-gota-menu" href="https://wa.me/5547988178968?text=Oi!%20Vi%20o%20exemplo%20do%20lava%20car%20e%20quero%20um%20site%20assim.">Chamar no WhatsApp</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="Carro escuro recebendo jato de água de alta pressão dentro do box de lavação" style="--ly-pos: 50% 60%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Lava car no Glória, em Joinville</h1>
+        <p class="hero__lead">Lavação simples, completa e higienização interna, de segunda a sábado. Chegou, a gente lava.</p>
+        <div class="btn-row"><a class="btn btn--primary" data-umami-event="WhatsApp" data-umami-event-botao="exemplo-lava-car-gota-hero" href="https://wa.me/5547988178968?text=Oi!%20Vi%20o%20exemplo%20do%20lava%20car%20e%20quero%20um%20site%20assim.">Chamar no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="servicos" aria-labelledby="servicos-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="servicos-h">O que a gente faz</h2><p class="note">Valores pelo WhatsApp, conforme o tamanho do carro.</p></div>
+      <div class="services">
+        <article class="svc">
+          <div class="svc__top"><h3>Lavação simples</h3><span class="svc__time">cerca de 40 min</span></div>
+          <p>Para o dia a dia: tira a sujeira da rua e deixa o carro apresentável.</p>
+          <ul><li>Lavagem externa com espuma</li><li>Rodas e pneus</li><li>Aspiração rápida</li></ul>
+        </article>
+        <article class="svc svc--feature">
+          <div class="svc__top"><h3>Lavação completa</h3><span class="svc__time">cerca de 1h30</span></div>
+          <p>A mais pedida: carro limpo por fora e por dentro, com acabamento.</p>
+          <ul><li>Tudo da simples</li><li>Painel e portas por dentro</li><li>Vidros e pretinho nos pneus</li></ul>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>Higienização interna</h3><span class="svc__time">meio dia</span></div>
+          <p>Bancos, carpetes e teto lavados, para tirar manchas e cheiro.</p>
+          <ul><li>Bancos de tecido ou couro</li><li>Carpete e teto</li><li>Ar-condicionado</li></ul>
+        </article>
+        <article class="svc">
+          <div class="svc__top"><h3>Enceramento</h3><span class="svc__time">cerca de 2h</span></div>
+          <p>Brilho e proteção na pintura, que ajuda o carro a sujar menos.</p>
+          <ul><li>Lavação antes da cera</li><li>Cera aplicada à mão</li><li>Proteção por semanas</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fotos" aria-labelledby="fotos-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="fotos-h">Cuidado em cada detalhe</h2><p class="note">Do jato de espuma ao painel limpo.</p></div>
+      <div class="shots">
+        <figure><img src="img/interior.webp" alt="Mão com luva limpando o volante do carro com pano de microfibra laranja" loading="lazy" style="object-position: 50% 60%"></figure>
+        <figure><img src="img/espuma.webp" alt="Lavador passando esponja com espuma na lateral de um carro" loading="lazy"></figure>
+        <figure><img src="img/painel.webp" alt="Profissional limpando o painel do carro com pincel" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="visit-h">Onde estamos</h2><p class="note">Horários de exemplo.</p></div>
+      <div class="grid grid--top">
+      <div class="visit visit--card span-6">
+        <div class="visit__cols">
+          <div class="visit__col stack-4">
+            <address class="visit__address">Rua Iririú, Glória<br>Joinville, SC</address>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Gl%C3%B3ria%2C%20Joinville">Como chegar</a>
+          </div>
+          <div class="visit__col">
+            <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt data-days="mon-fri">Segunda a sexta</dt><dd>8h às 18h</dd><dt data-days="sat">Sábado</dt><dd>8h às 13h</dd><dt data-days="sun">Domingo</dt><dd>Fechado</dd></dl>
+          </div>
+        </div>
+        <ul class="visit__rows">
+          <li><span>Atendimento</span><span>Por ordem de chegada</span></li>
+          <li><span>Pagamento</span><span data-assumed>Pix, cartão e dinheiro</span></li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.5"><img src="img/porta.webp" alt="Mão com luva azul borrifando produto de limpeza na porta interna do carro" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Seu carro limpo ainda hoje</h2><p class="t-lead">Chame no WhatsApp e veja o horário mais tranquilo.</p></div>
+        <a class="btn btn--primary" data-umami-event="WhatsApp" data-umami-event-botao="exemplo-lava-car-gota-final" href="https://wa.me/5547988178968?text=Oi!%20Vi%20o%20exemplo%20do%20lava%20car%20e%20quero%20um%20site%20assim.">Chamar no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">GOTA</p>
+    </div>
+    <div class="closing__links">
+      <div class="footer__legal">
+        <span>&copy; 2026 Gota Lava Car, projeto conceito de Luiz Vinicius &nbsp; <a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-lava-car-gota-rodape" href="https://wa.me/5547988178968?text=Oi!%20Vi%20o%20exemplo%20do%20lava%20car%20e%20quero%20um%20site%20assim.">Quero um site assim</a> &nbsp; <a href="../privacidade/">Política de privacidade</a></span>
+        <details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Lorenzo Hamers (jato de água), Nik (espuma), Muhammad Saad (volante), Luay Barani (painel) e Towfiqu barbhuiya (porta), no Unsplash, sob a Licença Unsplash.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" data-umami-event="WhatsApp" data-umami-event-botao="exemplo-lava-car-gota-barra" href="https://wa.me/5547988178968?text=Oi!%20Vi%20o%20exemplo%20do%20lava%20car%20e%20quero%20um%20site%20assim.">Chamar no WhatsApp</a>
+</nav>
+
+<script type="module" src="../barbearia-navalha/assets/system.js"></script>
+<script type="module" src="../barbearia-navalha/assets/motion/motion.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4cb988a1-d627-4436-82a6-4356e2f6a6a7"></script>
+</body>
+</html>

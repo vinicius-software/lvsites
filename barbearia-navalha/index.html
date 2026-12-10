@@ -112,6 +112,11 @@
   .credits[open] > summary::after { content: "Ocultar"; }
   @media (min-width: 640px) { [data-place="visit"] .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
   .hours dd { white-space: nowrap; }
+  /* footer sized to its content: on short laptop screens the closing name ran over the footer links */
+  footer.closing { height: auto !important; min-height: 0 !important; padding: 112px 0 64px; }
+  footer.closing > .wrap { height: auto; }
+  @media (max-width: 639px) { footer.closing { padding: 72px 0 48px; } }
+  footer.closing .close__word { margin-top: 48px; }
 </style>
 </head>
 <body>

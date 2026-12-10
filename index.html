@@ -143,6 +143,9 @@
   .ex.nav1{background:#0e3b2e;color:#f4ead5}.ex.nav1 .tag{background:#d4a64a;color:#0e3b2e}.ex.nav1 p{color:#c9cdb8}
   .ex.doce{background:#f7c3d3;color:#3a1610}.ex.doce .tag{background:#b0124c;color:#fff}.ex.doce p{color:#69403f}
   .ex.biela{background:#1c1d1f;color:#eeeeeb}.ex.biela .tag{background:#c2501b;color:#fff}.ex.biela p{color:#b9bab8}
+  .ex.gota{background:#0b1e2a;color:#eef4f5}.ex.gota .tag{background:#5fd3e0;color:#0b1e2a}.ex.gota p{color:#9fb4bd}
+  .ex.lume{background:#e9e2d8;color:#2a2622}.ex.lume .tag{background:#3e4a36;color:#f4f0ea}.ex.lume p{color:#6b625a}
+  .ex .pkg{align-self:flex-start;font-size:14px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:5px 12px;opacity:.9}
   @media(max-width:860px){.ex{grid-template-columns:1fr}.ex .shot{padding:24px 0 0 24px;order:2}.ex .info{padding:28px}}
 
   /* about */
@@ -277,20 +280,28 @@
   <section id="exemplos" aria-labelledby="ex-h">
     <div class="wrap">
       <div class="ex-head">
-        <div><p class="eyebrow">Exemplos</p><h2 id="ex-h">Três sites que eu fiz.</h2></div>
-        <p class="lead" style="margin:0;max-width:40ch">Projetos conceito: negócios de exemplo, feitos para mostrar como pode ficar o seu.</p>
+        <div><p class="eyebrow">Exemplos</p><h2 id="ex-h">Um exemplo para cada pacote.</h2></div>
+        <p class="lead" style="margin:0;max-width:40ch">Projetos conceito: negócios de exemplo, feitos para mostrar o que cada pacote entrega.</p>
       </div>
       <div class="examples">
+        <a data-umami-event="Exemplo" data-umami-event-pagina="lava-car-gota" class="ex gota" href="lava-car-gota/">
+          <div class="info"><span class="tag">Lava car</span><h3>Gota Lava Car</h3><p>Uma página com serviços, fotos, endereço, horários e botão de WhatsApp.</p><span class="pkg">Pacote Essencial · R$ 99,90</span><span class="go">Abrir o site</span></div>
+          <div class="shot"><img src="img/gota-desk.webp" alt="Página inicial do Gota Lava Car no computador" width="1200" height="750" loading="lazy"></div>
+        </a>
+        <a data-umami-event="Exemplo" data-umami-event-pagina="estetica-lume" class="ex lume" href="estetica-lume/">
+          <div class="info"><span class="tag">Clínica de estética</span><h3>Lume Estética</h3><p>Procedimentos, galeria, depoimentos, mapa com rota e perguntas frequentes.</p><span class="pkg">Pacote Profissional · R$ 199</span><span class="go">Abrir o site</span></div>
+          <div class="shot"><img src="img/lume-desk.webp" alt="Página inicial da Lume Estética no computador" width="1200" height="750" loading="lazy"></div>
+        </a>
         <a data-umami-event="Exemplo" data-umami-event-pagina="barbearia-navalha" class="ex nav1" href="barbearia-navalha/">
-          <div class="info"><span class="tag">Barbearia</span><h3>Barbearia Navalha</h3><p>Serviços com preço, horários, fotos do salão e agendamento.</p><span class="go">Abrir o site</span></div>
+          <div class="info"><span class="tag">Barbearia</span><h3>Barbearia Navalha</h3><p>Serviços com preço, horários, fotos do salão e agendamento.</p><span class="pkg">Pacote Completo · R$ 399</span><span class="go">Abrir o site</span></div>
           <div class="shot"><img src="img/navalha-desk.webp" alt="Página inicial da Barbearia Navalha no computador" width="1200" height="750" loading="lazy"></div>
         </a>
         <a data-umami-event="Exemplo" data-umami-event-pagina="doce-ana" class="ex doce" href="doce-ana/">
-          <div class="info"><span class="tag">Confeitaria</span><h3>Doce Ana</h3><p>Vitrine de doces com preço, tipos de encomenda e botão para pedir.</p><span class="go">Abrir o site</span></div>
+          <div class="info"><span class="tag">Confeitaria</span><h3>Doce Ana</h3><p>Vitrine de doces com preço, tipos de encomenda e botão para pedir.</p><span class="pkg">Pacote Completo · R$ 399</span><span class="go">Abrir o site</span></div>
           <div class="shot"><img src="img/doce-desk.webp" alt="Página inicial da Doce Ana no computador" width="1200" height="750" loading="lazy"></div>
         </a>
         <a data-umami-event="Exemplo" data-umami-event-pagina="oficina-biela" class="ex biela" href="oficina-biela/">
-          <div class="info"><span class="tag">Oficina mecânica</span><h3>Oficina Biela</h3><p>Serviços com preço, como funciona a revisão passo a passo e agendamento online.</p><span class="go">Abrir o site</span></div>
+          <div class="info"><span class="tag">Oficina mecânica</span><h3>Oficina Biela</h3><p>Serviços com preço, como funciona a revisão passo a passo e agendamento online.</p><span class="pkg">Pacote Completo · R$ 399</span><span class="go">Abrir o site</span></div>
           <div class="shot"><img src="img/biela-desk.webp" alt="Página inicial da Oficina Biela no computador" width="1200" height="750" loading="lazy"></div>
         </a>
       </div>

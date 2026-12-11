@@ -225,18 +225,44 @@
     <div class="wrap">
       <div class="head-row"><h2 id="encomendas-h">Encomendas para festas</h2><p class="note">Pedidos com 3 dias de antecedência.</p></div>
       <div class="grid grid--top orders">
-        <a class="order span-4" href="#contact">
+        <a class="order span-4" href="#pedido">
           <span class="pic"><img src="img/aniversario.webp" alt="Mãos acendendo velas num bolo de aniversário branco com morangos" loading="lazy" style="object-position: 50% 65%" data-source="stand-in" data-subject="bolo de aniversário"></span>
           <span class="rule"><span class="t-label">Aniversário</span><h3>Bolo de aniversário</h3><p>De 1 a 3 kg, recheio à sua escolha e topo com o nome. A partir de <span data-assumed>R$ 89</span>.</p><span class="link">Encomendar bolo</span></span>
         </a>
-        <a class="order span-4" href="#contact">
+        <a class="order span-4" href="#pedido">
           <span class="pic"><img src="img/kit.webp" alt="Cupcakes com cobertura rosa e cereja num prato branco" loading="lazy" style="object-position: 50% 55%" data-source="stand-in" data-subject="kit festa"></span>
           <span class="rule"><span class="t-label">Kit festa</span><h3>Kit festa para 20 pessoas</h3><p>Bolo de 1 kg, 50 docinhos e 10 cupcakes, prontos para a mesa. A partir de <span data-assumed>R$ 249</span>.</p><span class="link">Encomendar kit festa</span></span>
         </a>
-        <a class="order span-4" href="#contact">
+        <a class="order span-4" href="#pedido">
           <span class="pic"><img src="img/casamento.webp" alt="Bolo de casamento branco de três andares com rosas vermelhas e brancas" loading="lazy" data-source="stand-in" data-subject="bolo de casamento"></span>
           <span class="rule"><span class="t-label">Casamento</span><h3>Bolo e doces de casamento</h3><p>Bolo de andares e mesa de doces finos. Mande a data, o local e o número de convidados.</p><span class="link">Pedir orçamento</span></span>
         </a>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="pedido" aria-labelledby="pedido-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="pedido-h">Peça sua encomenda</h2><p class="note">Respondemos no mesmo dia com o valor e a data de entrega.</p></div>
+      <div class="grid grid--top">
+        <div class="form-panel span-6">
+          <form class="form" action="#" method="post" data-demo data-fix="Corrija {n} campo(s) destacado(s)." data-sent="Pedido recebido. Este é um site de exemplo: nada foi enviado. No site de um cliente, o pedido chega direto para ele." novalidate>
+            <div class="field"><label for="p-name">Nome</label>
+              <input id="p-name" name="nome" type="text" autocomplete="name" required aria-describedby="p-name-err">
+              <p class="field__error" id="p-name-err" hidden>Escreva seu nome.</p></div>
+            <div class="field"><label for="p-tel">WhatsApp</label>
+              <input id="p-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-tel-err">
+              <p class="field__error" id="p-tel-err" hidden>Escreva um número com DDD.</p></div>
+            <div class="field"><label for="p-oque">O que você quer encomendar</label>
+              <input id="p-oque" name="encomenda" type="text" autocomplete="off" required aria-describedby="p-oque-err">
+              <p class="field__error" id="p-oque-err" hidden>Conte o que quer, como bolo de 2 kg de ninho com morango.</p></div>
+            <div class="field"><label for="p-data">Data da festa</label>
+              <input id="p-data" name="data" type="text" autocomplete="off" required aria-describedby="p-data-err">
+              <p class="field__error" id="p-data-err" hidden>Escreva a data, com pelo menos 3 dias de antecedência.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Enviar pedido</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.25"><img src="img/kit.webp" alt="Cupcakes com cobertura rosa e cereja num prato branco" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -247,7 +273,7 @@
     <div class="closing__cta close--photo">
       <div class="section-head--split">
         <div><h2 id="close-h">Faça sua encomenda</h2><p class="t-lead">Conte a data, o tamanho e o sabor. Respondemos no mesmo dia.</p></div>
-        <a class="btn btn--primary" href="mailto:encomendas@doceana.example?subject=Encomenda">Fazer encomenda<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--primary" href="#pedido">Fazer encomenda<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media"><img src="img/fim.webp" alt="Três cupcakes com cobertura branca e cereja sobre uma mesa com confeitos" loading="lazy" style="--pos: 50% 55%" data-source="stand-in" data-subject="cupcakes"></div>
     </div>

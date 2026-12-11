@@ -287,6 +287,7 @@ function forms() {
         return;
       }
       say('');
+      if ('demo' in form.dataset) { e.preventDefault(); form.reset(); say(form.dataset.sent || 'Sent.'); return; }
       const endpoint = (form.dataset.endpoint || '').trim();
       if (!/^https?:\/\//.test(endpoint) && !endpoint.startsWith('/')) return;
       e.preventDefault();

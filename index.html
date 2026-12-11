@@ -128,11 +128,11 @@
 
   /* examples */
   .ex-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-  .examples{display:grid;gap:28px;margin-top:48px}
+  .examples{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
   .ex{display:grid;grid-template-columns:1fr 1.6fr;border-radius:28px;overflow:hidden;text-decoration:none;transition:transform .3s}
   .ex:hover{transform:translateY(-4px)}
   .ex .shot{position:relative;padding:36px 0 0 36px;overflow:hidden}
-  .ex .shot img{border-radius:14px 0 0 0;box-shadow:0 20px 40px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .ex .shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:14px 0 0 0;box-shadow:0 20px 40px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .ex:hover .shot img{transform:scale(1.02)}
   .ex .info{padding:40px;display:flex;flex-direction:column;gap:14px;justify-content:center}
   .ex .info h3{font-family:"Archivo Black";font-weight:400;font-size:32px;line-height:1.05}
@@ -147,7 +147,17 @@
   .ex.lume{background:#e9e2d8;color:#2a2622}.ex.lume .tag{background:#3e4a36;color:#f4f0ea}.ex.lume p{color:#6b625a}
   .ex.kessel{background:#17110d;color:#f1e6d3}.ex.kessel .tag{background:#d08a4f;color:#17110d}.ex.kessel p{color:#b5a690}
   .ex .pkg{align-self:flex-start;font-size:14px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:5px 12px;opacity:.9}
-  @media(max-width:860px){.ex{grid-template-columns:1fr}.ex .shot{padding:24px 0 0 24px;order:2}.ex .info{padding:28px}}
+  /* featured premium card across the row; the five package cards two per row, photo on top */
+  .ex:not(.kessel){grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .ex:not(.kessel) .shot{order:-1;padding:28px 0 0 28px}
+  .ex:not(.kessel) .info{padding:26px 28px 30px;gap:10px;justify-content:flex-start}
+  .ex:not(.kessel) .info h3{font-size:24px}
+  .ex:not(.kessel) .info p{font-size:16px}
+  .ex.kessel{grid-column:1/-1}
+  .ex.kessel .info h3{font-size:40px}
+  .ex.biela{grid-column:1/-1;grid-template-columns:1fr 1.6fr;grid-template-rows:auto}
+  .ex.biela .shot{order:0;padding:28px 0 0 28px}.ex.biela .info{justify-content:center;padding:32px}
+  @media(max-width:860px){.examples{grid-template-columns:1fr}.ex,.ex.biela{grid-template-columns:1fr}.ex .shot,.ex.biela .shot{padding:20px 0 0 20px;order:2}.ex .info,.ex:not(.kessel) .info,.ex.biela .info{padding:24px}.ex:not(.kessel) .shot{order:-1}}
 
   /* about */
   .about{background:var(--ink);color:#fff}
@@ -208,6 +218,7 @@
   .extra.premium{grid-column:1/-1;background:#17110d;color:#f1e6d3;border-color:#17110d}
   .extra.premium p{color:#b5a690;max-width:60ch}.extra.premium .px{color:#f1e6d3}
   .extra.premium .btn-line{border-color:#d08a4f;color:#f1e6d3}.extra.premium .btn-line:hover{background:#d08a4f;color:#17110d}
+  .extra.premium .prem-list{margin:12px 0 4px;padding-left:18px;color:#d9ccb8;font-size:15.5px;display:grid;gap:4px}
   .extra.premium .ex-link{color:#f1e6d3;font-weight:700;font-size:15px}
   @media(max-width:960px){.plans{grid-template-columns:1fr;max-width:520px}.plan .for{min-height:0}.extras{grid-template-columns:1fr;max-width:520px}}
 
@@ -289,6 +300,10 @@
         <p class="lead" style="margin:0;max-width:40ch">Projetos conceito: negócios de exemplo, feitos para mostrar o que cada pacote entrega.</p>
       </div>
       <div class="examples">
+        <a data-umami-event="Exemplo" data-umami-event-pagina="restaurante-kessel" class="ex kessel" href="restaurante-kessel/">
+          <div class="info"><span class="tag">Restaurante</span><h3>Kessel</h3><p>Cardápio com foto de cada prato, galeria do salão e reserva de mesa online, com identidade visual feita do zero.</p><span class="pkg">Pacote Premium · R$ 1.500</span><span class="go">Abrir o site</span></div>
+          <div class="shot"><img src="img/kessel-desk.webp" alt="Página inicial do restaurante Kessel no computador" width="1200" height="750" loading="lazy"></div>
+        </a>
         <a data-umami-event="Exemplo" data-umami-event-pagina="lava-car-gota" class="ex gota" href="lava-car-gota/">
           <div class="info"><span class="tag">Lava car</span><h3>Gota Lava Car</h3><p>Uma página com serviços, fotos, endereço, horários e botão de WhatsApp.</p><span class="pkg">Pacote Essencial · R$ 99,90</span><span class="go">Abrir o site</span></div>
           <div class="shot"><img src="img/gota-desk.webp" alt="Página inicial do Gota Lava Car no computador" width="1200" height="750" loading="lazy"></div>
@@ -308,10 +323,6 @@
         <a data-umami-event="Exemplo" data-umami-event-pagina="oficina-biela" class="ex biela" href="oficina-biela/">
           <div class="info"><span class="tag">Oficina mecânica</span><h3>Oficina Biela</h3><p>Serviços com preço, como funciona a revisão passo a passo e agendamento online.</p><span class="pkg">Pacote Completo · R$ 399</span><span class="go">Abrir o site</span></div>
           <div class="shot"><img src="img/biela-desk.webp" alt="Página inicial da Oficina Biela no computador" width="1200" height="750" loading="lazy"></div>
-        </a>
-        <a data-umami-event="Exemplo" data-umami-event-pagina="restaurante-kessel" class="ex kessel" href="restaurante-kessel/">
-          <div class="info"><span class="tag">Restaurante</span><h3>Kessel</h3><p>Cardápio com foto de cada prato, galeria do salão e reserva de mesa online, com identidade visual feita do zero.</p><span class="pkg">Pacote Premium · R$ 1.500</span><span class="go">Abrir o site</span></div>
-          <div class="shot"><img src="img/kessel-desk.webp" alt="Página inicial do restaurante Kessel no computador" width="1200" height="750" loading="lazy"></div>
         </a>
       </div>
     </div>
@@ -364,7 +375,7 @@
             <li>Serviços, fotos, endereço e horários</li>
             <li>Hospedagem inclusa, sem mensalidade</li>
             <li>Site seguro (https) com seu ícone na aba</li>
-            <li>Cadastrado no Google para aparecer nas buscas</li>
+            <li>Enviado ao Google para ser indexado nas buscas</li>
             <li>Pronto em até 3 dias úteis</li>
           </ul>
           <a data-umami-event="WhatsApp" data-umami-event-botao="pacote-essencial" class="btn btn-line" href="https://wa.me/5547988178968?text=Oi%20Luiz!%20Quero%20o%20site%20Essencial.">Quero o Essencial</a>
@@ -404,7 +415,7 @@
       </div>
       <div class="extras">
         <div class="extra premium">
-          <div><h3>Premium</h3><p>Uma página com identidade visual exclusiva, criada do zero para a sua marca: direção de arte, fotos escolhidas a dedo, animações e interações próprias. Inclui tudo do Completo. Pronto em até 15 dias úteis. <a class="ex-link" href="restaurante-kessel/">Ver o exemplo</a></p></div>
+          <div><h3>Premium</h3><p>Para quem quer uma marca que se destaque, não só um site bonito. Inclui tudo do Completo, mais:</p><ul class="prem-list"><li>Direção de arte exclusiva: tipografia, cores e fotos escolhidas para a sua marca</li><li>Layout desenhado do zero, sem modelo pronto</li><li>Interações próprias, como o cardápio com foto que segue o mouse</li><li>Animações de entrada e navegação refinadas no celular e no computador</li><li>Duas rodadas de ajustes no visual, pronto em até 15 dias úteis</li></ul><p><a class="ex-link" href="restaurante-kessel/">Ver o exemplo: restaurante Kessel</a></p></div>
           <div class="side"><p class="px">R$ 1.500</p><a data-umami-event="WhatsApp" data-umami-event-botao="pacote-premium" class="btn btn-line" href="https://wa.me/5547988178968?text=Oi%20Luiz!%20Quero%20o%20site%20Premium.">Quero o Premium</a></div>
         </div>
         <div class="extra">
@@ -430,7 +441,7 @@
         <details><summary>Em quanto tempo fica pronto?</summary><p>Essencial em até 3 dias úteis, Profissional em até 5, Completo em até 7 e Premium em até 15, contando a partir de quando você me manda as informações. No Sob medida, o prazo é combinado no orçamento.</p></details>
         <details><summary>Como é o pagamento?</summary><p>Via Pix: 50% para começar e 50% quando o site estiver pronto, antes de publicar. A manutenção mensal, se você quiser, é paga todo mês.</p></details>
         <details><summary>Preciso pagar mensalidade?</summary><p>Não. A criação é paga uma vez só e o site fica no ar sem mensalidade. A manutenção de R$ 59,90/mês é opcional, para quem quer que eu atualize preços, fotos e horários sempre que precisar.</p></details>
-        <details><summary>Meu site vai aparecer no Google?</summary><p>Sim. Em todos os pacotes eu cadastro o site no Google Search Console e envio o mapa das páginas, o que acelera a indexação. Para negócio local, também te ajudo a colocar o link do site no seu perfil do Google Maps, que é onde a maioria dos clientes te encontra.</p></details>
+        <details><summary>Meu site vai aparecer no Google?</summary><p>Em todos os pacotes eu cadastro o site no Google Search Console e envio o mapa das páginas, o que acelera a indexação. Ninguém consegue garantir uma posição nos resultados: isso depende do Google, da concorrência e do que as pessoas pesquisam. Buscas pelo nome do seu negócio costumam encontrar o site em poucos dias. Para negócio local, também te ajudo a colocar o link do site no seu perfil do Google Maps, que é onde a maioria dos clientes te encontra.</p></details>
         <details><summary>Dá para rodar anúncios com o site?</summary><p>Dá. No pacote Completo eu instalo o Pixel da Meta e a tag do Google com a sua conta de anúncios, junto com o aviso de cookies exigido pela LGPD. Assim, quando você for anunciar no Instagram ou no Google, o site já mede quem visitou e quem chamou no WhatsApp.</p></details>
         <details><summary>E o domínio (seunegocio.com.br)?</summary><p>No pacote Completo eu configuro um domínio próprio para o seu site. O registro fica no seu nome, no Registro.br, e custa cerca de R$ 40 por ano, pago direto por você.</p></details>
         <details><summary>Atende só Joinville?</summary><p>Atendo principalmente Joinville e região, mas como tudo é feito online, dá pra fazer o site de qualquer lugar.</p></details>

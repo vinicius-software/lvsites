@@ -1,6 +1,26 @@
 /* Contador de visitas próprio da LVsites: sem cookies, sem guardar IP. */
 (function () {
   var URL_PAINEL = 'https://lvsites-painel.painel-lvsites.workers.dev/c';
+  // Navegadores do dono do site: abrir lvsites.com.br/?nao-contar=1 uma vez faz o contador ignorar este navegador
+  // (?nao-contar=0 volta a contar). Fica guardado só neste navegador; visitantes comuns nunca recebem essa marca.
+  try {
+    var marca = new URLSearchParams(location.search).get('nao-contar');
+    if (marca === '1') localStorage.setItem('lv-nao-contar', '1');
+    if (marca === '0') localStorage.removeItem('lv-nao-contar');
+    if (marca === '1' || marca === '0') {
+      history.replaceState(null, '', location.pathname + location.hash);
+      var aviso = function () {
+        var d = document.createElement('div');
+        d.textContent = marca === '1' ? '✓ Pronto: as visitas deste navegador não entram mais na contagem do painel.' : '✓ Pronto: este navegador voltou a ser contado no painel.';
+        d.setAttribute('role', 'status');
+        d.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#121633;color:#fff;font:600 15px/1.4 system-ui,sans-serif;padding:14px 20px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center';
+        document.body.appendChild(d);
+        setTimeout(function () { d.remove(); }, 7000);
+      };
+      if (document.body) aviso(); else document.addEventListener('DOMContentLoaded', aviso);
+    }
+    if (localStorage.getItem('lv-nao-contar') === '1') return;
+  } catch (e) {}
   if (navigator.webdriver || !navigator.sendBeacon) return;
   function envia(d) {
     try { navigator.sendBeacon(URL_PAINEL, new Blob([JSON.stringify(d)], { type: 'text/plain' })); } catch (e) {}

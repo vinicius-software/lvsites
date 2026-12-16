@@ -293,7 +293,7 @@
     </div>
   </section>
 
-  <section id="exemplos" aria-labelledby="ex-h">
+  <section id="exemplos" data-secao="Exemplos" aria-labelledby="ex-h">
     <div class="wrap">
       <div class="ex-head">
         <div><p class="eyebrow">Exemplos</p><h2 id="ex-h">Um exemplo para cada pacote.</h2></div>
@@ -328,7 +328,7 @@
     </div>
   </section>
 
-  <section id="quem-faz" class="about" aria-labelledby="me-h">
+  <section id="quem-faz" data-secao="Quem faz" class="about" aria-labelledby="me-h">
     <div class="wrap">
       <div class="me"><img src="img/luiz.webp" alt="Luiz Vinicius, sorrindo, de terno azul" width="560" height="700" loading="lazy"></div>
       <div>
@@ -345,7 +345,7 @@
     </div>
   </section>
 
-  <section id="como-funciona" class="get" aria-labelledby="how-h">
+  <section id="como-funciona" data-secao="Como funciona" class="get" aria-labelledby="how-h">
     <div class="wrap">
       <p class="eyebrow">Como funciona</p>
       <h2 id="how-h">Do primeiro oi ao site no ar.</h2>
@@ -357,7 +357,7 @@
     </div>
   </section>
 
-  <section id="preco" aria-labelledby="price-h">
+  <section id="preco" data-secao="Pacotes" aria-labelledby="price-h">
     <div class="wrap">
       <div class="price-head">
         <div><p class="eyebrow">Pacotes</p><h2 id="price-h">Escolha o site do seu tamanho.</h2></div>
@@ -430,7 +430,7 @@
     </div>
   </section>
 
-  <section id="duvidas" class="get" aria-labelledby="faq-h">
+  <section id="duvidas" data-secao="Dúvidas" class="get" aria-labelledby="faq-h">
     <div class="wrap">
       <p class="eyebrow">Dúvidas</p>
       <h2 id="faq-h">Perguntas frequentes.</h2>
@@ -450,7 +450,7 @@
     </div>
   </section>
 
-  <section class="final" aria-labelledby="final-h">
+  <section class="final" data-secao="Final da página" aria-labelledby="final-h">
     <div class="wrap">
       <div><h2 id="final-h">Vamos colocar seu negócio na internet?</h2>
       <p class="alt">Também estou no Instagram <a data-umami-event="Instagram" data-umami-event-botao="final" href="https://www.instagram.com/lvsites.com.br/" target="_blank" rel="noopener">@lvsites.com.br</a> e no e-mail <a data-umami-event="Email" data-umami-event-botao="final" href="mailto:lvsites.contato@gmail.com">lvsites.contato@gmail.com</a></p></div>
@@ -462,14 +462,5 @@
   <div class="wrap"><span><b style="color:var(--ink)">LVsites</b> · Sites para pequenos negócios · Joinville, SC</span><span><a data-umami-event="Instagram" data-umami-event-botao="rodape" href="https://www.instagram.com/lvsites.com.br/" target="_blank" rel="noopener">Instagram</a> · <a data-umami-event="Email" data-umami-event-botao="rodape" href="mailto:lvsites.contato@gmail.com">lvsites.contato@gmail.com</a> · <a href="novidades/">Receber novidades</a> · <a href="privacidade/">Política de privacidade</a> · © 2026</span></div>
 </footer>
 <script defer src="/js/lv.js"></script>
-<script>
-(function(){
-  var alvos=[['#exemplos','Rolou 1: Exemplos'],['#quem-faz','Rolou 2: Quem faz'],['#como-funciona','Rolou 3: Como funciona'],['#preco','Rolou 4: Pre\u00e7os'],['#duvidas','Rolou 5: D\u00favidas'],['.final','Rolou 6: Final']];
-  if(!('IntersectionObserver' in window))return;
-  function enviar(nome,t){if(window.umami&&umami.track){umami.track(nome)}else if((t||0)<20){setTimeout(function(){enviar(nome,(t||0)+1)},500)}}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){enviar(e.target.getAttribute('data-rolou'));io.unobserve(e.target)}})},{rootMargin:'0px 0px -50% 0px'});
-  alvos.forEach(function(a){var el=document.querySelector(a[0]);if(el){el.setAttribute('data-rolou',a[1]);io.observe(el)}});
-})();
-</script>
 </body>
 </html>

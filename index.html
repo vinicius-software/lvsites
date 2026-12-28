@@ -215,10 +215,10 @@
   .extra.dark p{color:rgba(255,255,255,.75)}.extra.dark .px{color:#fff}
   .extra.dark .btn-line{border-color:var(--yellow);color:var(--yellow)}
   .extra.dark .btn-line:hover{background:var(--yellow);color:var(--ink)}
-  .extra.premium{grid-column:1/-1;background:#17110d;color:#f1e6d3;border-color:#17110d}
+  .extra{align-content:flex-start}.after-h{margin-top:44px;font-weight:700;font-size:18px}.extras.after{margin-top:14px;grid-template-columns:1fr}.extra.maint p{max-width:64ch}.extra.maint .px{max-width:none}
+  .extra.premium{background:#17110d;color:#f1e6d3;border-color:#17110d}
   .extra.premium p{color:#b5a690;max-width:60ch}.extra.premium .px{color:#f1e6d3}
   .extra.premium .btn-line{border-color:#d08a4f;color:#f1e6d3}.extra.premium .btn-line:hover{background:#d08a4f;color:#17110d}
-  .extra.premium .prem-list{margin:12px 0 4px;padding-left:18px;color:#d9ccb8;font-size:15.5px;display:grid;gap:4px}
   .extra.premium .ex-link{color:#f1e6d3;font-weight:700;font-size:15px}
   @media(max-width:960px){.plans{grid-template-columns:1fr;max-width:520px}.plan .for{min-height:0}.extras{grid-template-columns:1fr;max-width:520px}}
 
@@ -305,7 +305,7 @@
           <div class="shot"><img src="img/kessel-desk.webp" alt="Página inicial do restaurante Kessel no computador" width="1200" height="750" loading="lazy"></div>
         </a>
         <a data-umami-event="Exemplo" data-umami-event-pagina="lava-car-gota" class="ex gota" href="lava-car-gota/">
-          <div class="info"><span class="tag">Lava car</span><h3>Gota Lava Car</h3><p>Uma página com serviços, fotos, endereço, horários e botão de WhatsApp.</p><span class="pkg">Pacote Essencial · R$ 99,90</span><span class="go">Abrir o site</span></div>
+          <div class="info"><span class="tag">Lava car</span><h3>Gota Lava Car</h3><p>Uma página com serviços e preços, fotos, endereço, horários e botão de WhatsApp.</p><span class="pkg">Pacote Essencial · R$ 99,90</span><span class="go">Abrir o site</span></div>
           <div class="shot"><img src="img/gota-desk.webp" alt="Página inicial do Gota Lava Car no computador" width="1200" height="750" loading="lazy"></div>
         </a>
         <a data-umami-event="Exemplo" data-umami-event-pagina="estetica-lume" class="ex lume" href="estetica-lume/">
@@ -372,7 +372,8 @@
           <ul>
             <li>Uma página, pronta pro celular</li>
             <li>Botão de WhatsApp</li>
-            <li>Serviços, fotos, endereço e horários</li>
+            <li>Lista de até 8 serviços com preço</li>
+            <li>Fotos, endereço e horários</li>
             <li>Hospedagem inclusa, sem mensalidade</li>
             <li>Site seguro (https) com seu ícone na aba</li>
             <li>Enviado ao Google para ser indexado nas buscas</li>
@@ -387,6 +388,7 @@
           <p class="note">pagamento único</p>
           <ul>
             <li>Tudo do Essencial</li>
+            <li>Lista maior: até 20 serviços com preço</li>
             <li>Galeria de fotos do seu trabalho</li>
             <li>Depoimentos de clientes</li>
             <li>Mapa com rota até você</li>
@@ -403,10 +405,10 @@
           <p class="note">pagamento único · 1º mês de manutenção grátis</p>
           <ul>
             <li>Tudo do Profissional</li>
-            <li>Domínio próprio incluso e configurado (seunegocio.com.br)</li>
+            <li>Domínio próprio configurado, com o 1º ano incluso (seunegocio.com.br)</li>
             <li>Formulário de pedido ou agendamento</li>
-            <li>Cardápio ou tabela de preços completa</li>
-            <li>Pronto para anúncios: Pixel da Meta e tag do Google</li>
+            <li>Cardápio ou catálogo por categoria, com fotos e preços</li>
+            <li>Pronto para anunciar no Instagram e no Google</li>
             <li>1º mês de manutenção grátis</li>
             <li>Pronto em até 7 dias úteis</li>
           </ul>
@@ -415,16 +417,19 @@
       </div>
       <div class="extras">
         <div class="extra premium">
-          <div><h3>Premium</h3><p>Para quem quer uma marca que se destaque, não só um site bonito. Inclui tudo do Completo, mais:</p><ul class="prem-list"><li>Direção de arte exclusiva: tipografia, cores e fotos escolhidas para a sua marca</li><li>Layout desenhado do zero, sem modelo pronto</li><li>Interações próprias, como o cardápio com foto que segue o mouse</li><li>Animações de entrada e navegação refinadas no celular e no computador</li><li>Duas rodadas de ajustes no visual, pronto em até 15 dias úteis</li></ul><p><a class="ex-link" href="restaurante-kessel/">Ver o exemplo: restaurante Kessel</a></p></div>
+          <div><h3>Premium</h3><p>Tudo do Completo, com visual exclusivo: layout desenhado do zero, animações próprias e duas rodadas de ajustes. Pronto em até 15 dias úteis.</p><p><a class="ex-link" href="restaurante-kessel/">Ver o exemplo: restaurante Kessel</a></p></div>
           <div class="side"><p class="px">R$ 1.500</p><a data-umami-event="WhatsApp" data-umami-event-botao="pacote-premium" class="btn btn-line" href="https://wa.me/5547988178968?text=Oi%20Luiz!%20Quero%20o%20site%20Premium.">Quero o Premium</a></div>
-        </div>
-        <div class="extra">
-          <div><h3>Manutenção mensal</h3><p>Até 2 alterações por mês (preços, fotos, horários, promoções), suporte pelo WhatsApp e site sempre no ar. Opcional, sem fidelidade.</p></div>
-          <div class="side"><p class="px">R$ 59<small>,90/mês</small></p><a data-umami-event="WhatsApp" data-umami-event-botao="manutencao" class="btn btn-line" href="https://wa.me/5547988178968?text=Oi%20Luiz!%20Quero%20saber%20da%20manuten%C3%A7%C3%A3o%20mensal.">Quero manutenção</a></div>
         </div>
         <div class="extra dark">
           <div><h3>Sob medida</h3><p>Site com várias páginas, catálogo de produtos, agendamento online ou outra necessidade do seu negócio. Prazo combinado no orçamento.</p></div>
           <div class="side"><p class="px"><small>a partir de </small>R$ 2.000</p><a data-umami-event="WhatsApp" data-umami-event-botao="sob-medida" class="btn btn-line" href="https://wa.me/5547988178968?text=Oi%20Luiz!%20Quero%20um%20or%C3%A7amento%20de%20site%20sob%20medida.">Pedir orçamento</a></div>
+        </div>
+      </div>
+      <p class="after-h">Depois do site pronto</p>
+      <div class="extras after">
+        <div class="extra maint">
+          <div><h3>Manutenção mensal</h3><p>Até 2 alterações por mês (preços, fotos, horários, promoções) e suporte pelo WhatsApp. Opcional e sem fidelidade: sem ela, o site continua no ar do mesmo jeito.</p></div>
+          <div class="side"><p class="px">R$ 59<small>,90/mês</small></p><a data-umami-event="WhatsApp" data-umami-event-botao="manutencao" class="btn btn-line" href="https://wa.me/5547988178968?text=Oi%20Luiz!%20Quero%20saber%20da%20manuten%C3%A7%C3%A3o%20mensal.">Quero manutenção</a></div>
         </div>
       </div>
     </div>
@@ -437,13 +442,14 @@
       <div class="faq">
         <details><summary>Preciso ter fotos do meu negócio?</summary><p>Não. Se ainda não tiver, começo com fotos de banco de imagens parecidas com o seu ramo, e você troca pelas suas quando quiser.</p></details>
         <details><summary>O site funciona no celular?</summary><p>Sim. Toda página é feita pensando primeiro no celular, que é por onde a maioria dos clientes vai abrir.</p></details>
+        <details><summary>Posso colocar meus preços no site?</summary><p>Sim, em todos os pacotes. O Essencial tem uma lista de até 8 serviços com preço e o Profissional, de até 20. No Completo, o cardápio ou catálogo é separado por categoria e pode ter fotos. Se preferir não mostrar valores, a lista fica só com os serviços.</p></details>
         <details><summary>O que preciso te mandar?</summary><p>Logo (se tiver), fotos do seu negócio ou do seu trabalho, lista de serviços ou produtos com preços, horários de atendimento, endereço e o seu WhatsApp. Se faltar alguma coisa, eu te ajudo a montar.</p></details>
         <details><summary>Em quanto tempo fica pronto?</summary><p>Essencial em até 3 dias úteis, Profissional em até 5, Completo em até 7 e Premium em até 15, contando a partir de quando você me manda as informações. No Sob medida, o prazo é combinado no orçamento.</p></details>
         <details><summary>Como é o pagamento?</summary><p>Via Pix: 50% para começar e 50% quando o site estiver pronto, antes de publicar. A manutenção mensal, se você quiser, é paga todo mês.</p></details>
-        <details><summary>Preciso pagar mensalidade?</summary><p>Não. A criação é paga uma vez só e o site fica no ar sem mensalidade. A manutenção de R$ 59,90/mês é opcional, para quem quer que eu atualize preços, fotos e horários sempre que precisar.</p></details>
+        <details><summary>Preciso pagar mensalidade?</summary><p>Não. A criação é paga uma vez só e o site continua no ar sem mensalidade, mesmo sem a manutenção. Só o domínio próprio, se você tiver um, é renovado uma vez por ano. A manutenção de R$ 59,90/mês é opcional, para quem quer que eu atualize preços, fotos, horários e promoções (até 2 alterações por mês).</p></details>
         <details><summary>Meu site vai aparecer no Google?</summary><p>Em todos os pacotes eu cadastro o site no Google Search Console e envio o mapa das páginas, o que acelera a indexação. Ninguém consegue garantir uma posição nos resultados: isso depende do Google, da concorrência e do que as pessoas pesquisam. Buscas pelo nome do seu negócio costumam encontrar o site em poucos dias. Para negócio local, também te ajudo a colocar o link do site no seu perfil do Google Maps, que é onde a maioria dos clientes te encontra.</p></details>
-        <details><summary>Dá para rodar anúncios com o site?</summary><p>Dá. No pacote Completo eu instalo o Pixel da Meta e a tag do Google com a sua conta de anúncios, junto com o aviso de cookies exigido pela LGPD. Assim, quando você for anunciar no Instagram ou no Google, o site já mede quem visitou e quem chamou no WhatsApp.</p></details>
-        <details><summary>E o domínio (seunegocio.com.br)?</summary><p>No pacote Completo o domínio próprio já está incluso no valor: eu registro e configuro tudo para você, e ele fica no seu nome. Nos pacotes Essencial e Profissional o domínio próprio é opcional, com valor adicional (taxa do domínio + taxa do serviço de configuração). É só me chamar no WhatsApp que eu passo o valor.</p></details>
+        <details><summary>Dá para rodar anúncios com o site?</summary><p>Dá. No pacote Completo eu deixo o site ligado à sua conta de anúncios (com o Pixel da Meta e a tag do Google), junto com o aviso de cookies exigido pela LGPD. Assim, quando você for anunciar no Instagram ou no Google, o site já mede quem visitou e quem chamou no WhatsApp.</p></details>
+        <details><summary>E o domínio (seunegocio.com.br)?</summary><p>No pacote Completo o primeiro ano do domínio próprio já está incluso no valor: eu registro e configuro tudo para você, e ele fica no seu nome. Depois, a renovação é por sua conta: hoje o Registro.br cobra R$ 40 por ano. Nos pacotes Essencial e Profissional o domínio próprio é opcional, com valor adicional (taxa do domínio + taxa do serviço de configuração). É só me chamar no WhatsApp que eu passo o valor.</p></details>
         <details><summary>Atende só Joinville?</summary><p>Atendo principalmente Joinville e região, mas como tudo é feito online, dá pra fazer o site de qualquer lugar.</p></details>
         <details><summary>Como faço o pedido?</summary><p>É só me chamar no WhatsApp (47) 98817-8968 ou mandar um e-mail para lvsites.contato@gmail.com e contar do seu negócio. Eu respondo com o orçamento.</p></details>
       </div>

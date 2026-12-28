@@ -140,6 +140,68 @@
   @media (max-width: 639px) { footer.closing { padding: 72px 0 48px; } }
   footer.closing .close__word { margin-top: 48px; }
 </style>
+<style>
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* the last band: one line of facts, no second call to action */
+  .fim { padding-bottom: calc(28px + var(--bar, 0px)); font-size: 15px; line-height: 24px; }
+  .fim .wrap { height: auto; }
+  .fim__linha { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; align-items: start; }
+  .fim__linha > :nth-child(1) { grid-column: span 4; }
+  .fim__linha > :nth-child(2), .fim__linha > :nth-child(3) { grid-column: span 3; }
+  .fim__linha > :nth-child(4) { grid-column: span 2; }
+  .fim p, .fim address { margin: 0; font-style: normal; }
+  .fim a:not(.nav__logo) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+  .fim a:hover { text-decoration-color: currentColor; }
+  .fim__legal { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 13px; line-height: 20px; opacity: .82; }
+  .fim__legal details { max-width: 72ch; }
+  .fim__legal summary { cursor: pointer; }
+  .fim .credits, .fim .credits summary { color: inherit; }
+  .no-fecho .actionbar { display: none; } .no-fecho .fim { --bar: 0px; }
+  @media (max-width: 1023px) { .fim__linha > :nth-child(n) { grid-column: span 6; } }
+  @media (max-width: 639px) { .fim__linha > :nth-child(1), .fim__linha > :nth-child(4) { grid-column: 1 / -1; } .fim__linha > :nth-child(3) { font-size: 14px; } }
+  /* the opening shot: the room fills the screen and sinks into the bottle green, the words over it */
+  main > .hero.hero--cena { height: 100vh; height: 100svh; min-height: 640px; padding: var(--nav) 0 56px; overflow: clip; background: var(--p-bg); }
+  .hero--cena > .hero__bg { position: absolute; left: 0; top: var(--nav); width: 100%; height: calc(100% - var(--nav)); max-width: none; object-fit: cover; object-position: 50% 58%; z-index: 0; }
+  .hero--cena::after { content: ""; position: absolute; inset: var(--nav) 0 0; z-index: 0; background: linear-gradient(to top, #0e3b2e 3%, rgb(14 59 46 / .93) 24%, rgb(14 59 46 / .55) 46%, rgb(14 59 46 / 0) 72%); }
+  .hero--cena > .wrap { position: relative; z-index: 1; display: flex !important; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; }
+  .hero--cena > .wrap > .hero-text { height: auto !important; width: 100%; align-self: flex-end; }
+  .hero--cena h1 { margin: 0; font-size: clamp(46px, 8.1vw, 132px); line-height: .93; letter-spacing: -.035em; max-width: 11.5em; }
+  .cena__pe { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; margin-top: 32px; padding-top: 24px; border-top: 1px solid rgb(244 234 213 / .3); }
+  .cena__pe .btn-row { margin: 0; flex: none; }
+  .cena__pe .hero__lead { margin: 0; max-width: 46ch; }
+  @media (max-width: 639px) { main > .hero.hero--cena { padding-bottom: 32px; min-height: 100svh; } main > .hero.hero--cena > .wrap { height: calc(100svh - var(--nav) - 32px); } .hero--cena > .hero__bg { object-position: 24% 50%; } .cena__pe { flex-direction: column; align-items: flex-start; margin-top: 24px; } }
+  /* the price list answers the pointer */
+  @media (hover: hover) { #servicos .rows li { transition: background-size .35s cubic-bezier(.2,.7,.2,1); background: linear-gradient(var(--p-accent), var(--p-accent)) 0 100% / 0 1px no-repeat; } #servicos .rows li:hover { background-size: 100% 1px; } #servicos .rows__value { transition: color .2s; } #servicos .rows li:hover .rows__value { color: var(--p-accent); } }
+  /* the closing scene: the booking said out loud, the empty chair beside it */
+  main > section.reserva { position: relative; height: auto; min-height: min(100svh, 940px); padding: var(--nav) 0 0; display: flex; flex-direction: column; justify-content: center; background: #0a2b21; overflow: clip; }
+  .reserva__foto { position: absolute; right: 0; top: 0; width: 42%; height: 100%; object-fit: cover; object-position: 50% 50%; max-width: none; }
+  .reserva > .wrap { height: auto; position: relative; display: block !important; flex: 0 0 auto; }
+  .reserva__form { display: block; width: 54%; padding: 64px 0; }
+  .reserva__form h2 { margin: 0 0 40px; }
+  .frase { font: 400 clamp(29px, 3.15vw, 50px)/1.4 var(--font-display); letter-spacing: -.02em; }
+  .frase__linha { display: flex; flex-wrap: wrap; column-gap: .28em; align-items: baseline; }
+  .frase__linha + .frase__linha { margin-top: .22em; }
+  .frase .field { display: inline-grid; gap: 4px; font: inherit; max-width: 100%; }
+  .frase .field :is(input, select) { font: inherit; letter-spacing: inherit; height: auto; line-height: 1.2; color: var(--p-accent); background: none; border: 0; border-bottom: 2px solid rgb(212 166 74 / .55); border-radius: 0; padding: 0 0 2px; min-width: 6ch; max-width: 100%; width: 10.5ch; field-sizing: content; box-shadow: none; transition: border-color .2s; }
+  .frase #f-tel { width: 13ch; }
+  @supports (field-sizing: content) { .frase .field input, .frase #f-tel { width: auto; } }
+  .frase .field select { width: auto; appearance: none; padding-right: 1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23d4a64a' stroke-width='1.4'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") right .1em center / .55em no-repeat; cursor: pointer; }
+  .frase select option { color: #0e3b2e; background: #f4ead5; font-size: 17px; }
+  .frase .field :is(input, select):hover { border-color: var(--p-accent); }
+  .frase .field :is(input, select):focus-visible { outline: 2px solid var(--p-accent); outline-offset: 6px; border-color: var(--p-accent); }
+  .frase ::placeholder { color: var(--p-accent); opacity: .78; }
+  .frase .field :is(input, select)[aria-invalid="true"] { border: 0; border-bottom: 2px solid #ff9d8a; }
+  .frase .field__error { color: #ffb3a3; letter-spacing: 0; }
+  .reserva__envio { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 48px; }
+  .reserva__envio .btn { height: 56px; padding-inline: 28px; font-size: 18px; }
+  .reserva__envio p { margin: 0; }
+  .reserva .form__status:not(:empty) { margin-top: 24px; font-size: 16px; max-width: 52ch; }
+  @media (max-width: 1023px) { main > section.reserva { padding-top: 0; } .reserva__foto { position: static; width: 100%; height: min(62vw, 440px); } .reserva__form { width: 100%; padding: 56px 0 72px; } .reserva__form h2 { margin-bottom: 24px; } }
+  /* the pole: its stripe closes the page and turns with the scroll */
+  .fim--poste { background: var(--p-inv-bg); color: var(--p-inv-ink); --bg: var(--p-inv-bg); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted); }
+  .fim--poste .nav__logo .logo-mark { color: #8a6420; }
+  .poste { height: 22px; margin-bottom: 48px; background: repeating-linear-gradient(118deg, #a4362b 0 26px, #f4ead5 26px 44px, #d4a64a 44px 70px, #f4ead5 70px 88px) var(--giro, 0px) 0; box-shadow: inset 0 7px 6px -5px rgb(255 255 255 / .5), inset 0 -8px 8px -5px rgb(0 0 0 / .35); }
+</style>
 </head>
 <body>
 <!-- type: place (barbearia)
@@ -170,13 +232,15 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="Três cadeiras de barbeiro de couro preto diante de espelhos e parede de tijolos" style="--ly-pos: 50% 62%" fetchpriority="high" data-source="stand-in" data-subject="o salão">
+  <section class="hero hero--cena" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/hero.webp" alt="Três cadeiras de barbeiro de couro preto diante de espelhos e parede de tijolos" width="1920" height="1275" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Corte e barba no Centro de Joinville</h1>
-        <p class="hero__lead">Corte a partir de R$ 45 e barba na navalha, de terça a sábado na Rua XV de Novembro.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#agendar">Agendar horário<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        <div class="cena__pe">
+          <p class="hero__lead">Corte a partir de R$ 45 e barba na navalha, de terça a sábado na Rua XV de Novembro.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#agendar">Agendar horário<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
       </div>
     </div></div>
   </section>
@@ -232,7 +296,7 @@
         </div>
         <div class="pair span-6 start-7">
           <figure class="pl-photo" style="--pl-r: .8"><img src="img/corte.webp" alt="Barbeiro passando a máquina na lateral do cabelo de um cliente" loading="lazy" style="--pos: 45% 50%" data-source="stand-in" data-subject="corte"></figure>
-          <figure class="pl-photo" style="--pl-r: .8"><img src="img/barba.webp" alt="Barbeiro aparando a barba de um cliente com tesoura, em preto e branco" loading="lazy" data-source="stand-in" data-subject="barba"></figure>
+          <figure class="pl-photo" style="--pl-r: .8"><img src="img/poste.webp" alt="Poste de barbeiro listrado em vermelho, branco e azul ao lado de um pincel de barbear" loading="lazy" style="--pos: 38% 50%" data-source="stand-in" data-subject="o poste"></figure>
         </div>
       </div>
     </div>
@@ -281,62 +345,41 @@
       </div>
     </div>
   </section>
-  <section class="section" id="agendar" aria-labelledby="agendar-h">
+  <section class="reserva" id="agendar" aria-labelledby="agendar-h">
+    <img class="reserva__foto" src="img/barba.webp" alt="Barbeiro aparando a barba de um cliente com tesoura, em preto e branco" loading="lazy" width="1200" height="1807">
     <div class="wrap">
-      <div class="head-row"><h2 id="agendar-h">Agende seu horário</h2><p class="note">Confirmamos pelo WhatsApp no mesmo dia.</p></div>
-      <div class="grid grid--top">
-        <div class="form-panel span-6">
-          <form class="form" action="#" method="post" data-demo data-fix="Corrija {n} campo(s) destacado(s)." data-sent="Pedido recebido. Este é um site de exemplo: nada foi enviado. No site de um cliente, o pedido chega direto para ele." novalidate>
-            <div class="field"><label for="f-name">Nome</label>
-              <input id="f-name" name="nome" type="text" autocomplete="name" required aria-describedby="f-name-err">
-              <p class="field__error" id="f-name-err" hidden>Escreva seu nome.</p></div>
-            <div class="field"><label for="f-tel">WhatsApp</label>
-              <input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
-              <p class="field__error" id="f-tel-err" hidden>Escreva um número com DDD.</p></div>
-            <div class="field"><label for="f-serv">Serviço</label>
-              <input id="f-serv" name="servico" type="text" autocomplete="off" required aria-describedby="f-serv-err">
-              <p class="field__error" id="f-serv-err" hidden>Escreva o serviço, como corte e barba.</p></div>
-            <div class="field"><label for="f-dia">Dia e horário</label>
-              <input id="f-dia" name="dia" type="text" autocomplete="off" required aria-describedby="f-dia-err">
-              <p class="field__error" id="f-dia-err" hidden>Escreva o dia e a hora que prefere.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Agendar horário</button></div>
-            <p class="form__status" role="status" data-form-status></p>
-          </form>
+      <form class="form reserva__form" action="#" method="post" data-demo data-fix="Corrija {n} campo(s) destacado(s)." data-sent="Pedido recebido. Este é um site de exemplo: nada foi enviado. No site de um cliente, o pedido chega direto para ele." novalidate>
+        <h2 id="agendar-h">Agende seu horário</h2>
+        <div class="frase">
+          <div class="frase__linha"><span>Meu nome é</span>
+          <span class="field"><label class="vh" for="f-name">Nome</label><input id="f-name" name="nome" type="text" autocomplete="name" placeholder="seu nome" required aria-describedby="f-name-err"><span class="field__error" id="f-name-err" hidden>Escreva seu nome.</span></span></div>
+          <div class="frase__linha"><span>e quero</span>
+          <span class="field"><label class="vh" for="f-serv">Serviço</label><select id="f-serv" name="servico"><option>corte e barba, R$ 70</option><option>corte masculino, R$ 45</option><option>corte na tesoura, R$ 55</option><option>corte infantil, R$ 40</option><option>barba na navalha, R$ 35</option><option>toalha quente, R$ 50</option><option>corte e lavagem, R$ 55</option></select></span></div>
+          <div class="frase__linha"><span>Posso ir</span>
+          <span class="field"><label class="vh" for="f-dia">Dia e horário</label><input id="f-dia" name="dia" type="text" autocomplete="off" placeholder="sexta às 18h" required aria-describedby="f-dia-err"><span class="field__error" id="f-dia-err" hidden>Escreva o dia e a hora que prefere.</span></span></div>
+          <div class="frase__linha"><span>Me confirma no</span>
+          <span class="field"><label class="vh" for="f-tel">WhatsApp</label><input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(47) 90000-0000" required aria-describedby="f-tel-err"><span class="field__error" id="f-tel-err" hidden>Escreva um número com DDD.</span></span></div>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="img/poste.webp" alt="Poste de barbeiro listrado em vermelho, branco e azul ao lado de um pincel de barbear" loading="lazy" data-source="stand-in" data-subject="o poste"></figure>
-      </div>
+        <div class="reserva__envio"><button class="btn btn--primary" type="submit">Pedir meu horário</button><p class="note">A barbearia confirma pelo WhatsApp no mesmo dia.</p></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="fim fim--poste">
+  <div class="poste" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Corte e barba com hora marcada</h2><p class="t-lead">De terça a sábado, na Rua XV de Novembro.</p></div>
-        <a class="btn btn--primary" href="#agendar">Agendar horário<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word" aria-hidden="true">Navalha</p>
+    <div class="fim__linha">
+      <a class="nav__logo" href="#top" aria-label="Barbearia Navalha, início">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M4.5 21.8 19.6 6.7a4.6 4.6 0 0 1 6.5 0l.3.3L9.6 23.8a3.6 3.6 0 0 1-5.1-2z"/><path fill="currentColor" d="M11.4 24.6h16.1a2.2 2.2 0 0 1 0 4.4H11.4a2.2 2.2 0 0 1 0-4.4z" opacity=".55"/><circle cx="10.6" cy="22.6" r="1.6" fill="var(--bg)"/></svg>
+      <span class="logo-name">Navalha</span>
+    </a>
+      <address>Rua XV de Novembro<br>Centro, Joinville<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Centro%2C%20Joinville%20SC">Traçar rota</a></address>
+      <p>Terça a sexta, 9h às 19h<br>Sábado, 8h às 17h<br>Domingo e segunda, fechado</p>
+      <p><a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-barbearia-navalha-rodape" href="https://wa.me/5547988178968">Quero um site assim</a></p>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top" aria-label="Barbearia Navalha, início">
-            <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M4.5 21.8 19.6 6.7a4.6 4.6 0 0 1 6.5 0l.3.3L9.6 23.8a3.6 3.6 0 0 1-5.1-2z"/><path fill="currentColor" d="M11.4 24.6h16.1a2.2 2.2 0 0 1 0 4.4H11.4a2.2 2.2 0 0 1 0-4.4z" opacity=".55"/></svg>
-            <span class="logo-name">Navalha</span>
-          </a>
-          <p class="footer__lede">Corte, barba e acabamento no Centro de Joinville.</p>
-        </div>
-        <div class="span-3 footer__col"><h3>Visite</h3><ul><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Centro%2C%20Joinville%20SC">Rua XV de Novembro, Centro</a></li><li><a href="#visit">Horários</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Navegue</h3><ul><li><a href="#servicos">Serviços e preços</a></li><li><a href="#salao">O salão</a></li><li><a href="#agendar">Agendar horário</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Site</h3><ul><li><a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-barbearia-navalha-rodape" href="https://wa.me/5547988178968">Quero um site assim</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Barbearia Navalha, projeto conceito de Luiz Vinicius</span>
-        <a href="../privacidade/">Política de privacidade</a>
-        <details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Nathon Oski (salão e barba), Federico Tonini (fachada), Michael DeMoya (corte), František Čaník (salão), Chris Knight (cadeira), Tá Focando (tesoura e pente) e Tim Mossholder (poste), no Unsplash, sob a Licença Unsplash.</p></details>
-      </div>
-    </div>
+    <div class="fim__legal"><span>&copy; 2026 Barbearia Navalha, projeto conceito de Luiz Vinicius. <a href="../privacidade/">Política de privacidade</a></span><details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Nathon Oski (salão e barba), Federico Tonini (fachada), Michael DeMoya (corte), František Čaník (salão), Chris Knight (cadeira), Tá Focando (tesoura e pente) e Tim Mossholder (poste), no Unsplash, sob a Licença Unsplash.</p></details></div>
   </div>
 </footer>
 
@@ -346,6 +389,22 @@
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
+<script>
+/* o poste gira com a rolagem; parado com movimento reduzido */
+(() => {
+  const poste = document.querySelector('.poste');
+  if (!poste || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let marcado = false;
+  addEventListener('scroll', () => {
+    if (marcado) return; marcado = true;
+    requestAnimationFrame(() => { marcado = false; if (poste.getBoundingClientRect().top < innerHeight + 200) poste.style.setProperty('--giro', (scrollY * .55).toFixed(1) + 'px'); });
+  }, { passive: true });
+})();
+</script>
+<script>
+/* no celular, a barra fixa sai quando o formulário do fim aparece */
+(() => { const f = document.querySelector('.reserva'), r = document.documentElement; if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => r.classList.toggle('no-fecho', e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '0px 0px -25% 0px' }).observe(f); })();
+</script>
 <script defer src="/js/lv.js"></script>
 </body>
 </html>

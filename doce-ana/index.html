@@ -132,6 +132,98 @@
   footer.closing .closing__cta > .close__media { flex: none; height: clamp(220px, 28vw, 360px); }
   @media (max-width: 639px) { footer.closing { padding: 72px 0 48px; } footer.closing .closing__cta > .close__media { height: 220px; } }
 </style>
+<style>
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* the last band: one line of facts, no second call to action */
+  .fim { padding-bottom: calc(28px + var(--bar, 0px)); font-size: 15px; line-height: 24px; }
+  .fim .wrap { height: auto; }
+  .fim__linha { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; align-items: start; }
+  .fim__linha > :nth-child(1) { grid-column: span 4; }
+  .fim__linha > :nth-child(2), .fim__linha > :nth-child(3) { grid-column: span 3; }
+  .fim__linha > :nth-child(4) { grid-column: span 2; }
+  .fim p, .fim address { margin: 0; font-style: normal; }
+  .fim a:not(.nav__logo) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+  .fim a:hover { text-decoration-color: currentColor; }
+  .fim__legal { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 13px; line-height: 20px; opacity: .82; }
+  .fim__legal details { max-width: 72ch; }
+  .fim__legal summary { cursor: pointer; }
+  .fim .credits, .fim .credits summary { color: inherit; }
+  .no-fecho .actionbar { display: none; } .no-fecho .fim { --bar: 0px; }
+  @media (max-width: 1023px) { .fim__linha > :nth-child(n) { grid-column: span 6; } }
+  @media (max-width: 639px) { .fim__linha > :nth-child(1), .fim__linha > :nth-child(4) { grid-column: 1 / -1; } .fim__linha > :nth-child(3) { font-size: 14px; } }
+  /* the opening: the counter. The name of the trade set wide, the sweets standing on the shelf under it */
+  main > .hero.hero--vitrine { height: 100vh; height: 100svh; min-height: 700px; padding: calc(var(--nav) + 44px) 0 0; overflow: clip; }
+  .hero--vitrine > .wrap { display: block; height: 100%; }
+  .hero--vitrine > .wrap > .hero-text { height: 100%; display: flex; flex-direction: column; gap: 36px; }
+  .hero--vitrine .hero__text { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-items: end; }
+  .hero--vitrine h1 { margin: 0; font-size: clamp(44px, 6.5vw, 108px); line-height: .96; letter-spacing: -.04em; text-wrap: balance; }
+  .hero--vitrine h1 em { font-style: italic; color: var(--p-accent); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+  .vitrine__lado { display: grid; gap: 20px; margin: 0 !important; }
+  .vitrine__lado > * { margin: 0 !important; }
+  .vitrine { flex: 1 1 0; min-height: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.05fr 1.25fr .95fr 1.05fr 1.25fr; column-gap: var(--gutter); align-items: end; border-bottom: 14px solid var(--p-ink); }
+  .vitrine li { height: 100%; display: flex; align-items: flex-end; margin: 0; }
+  .vitrine a { position: relative; display: block; width: 100%; height: var(--h); overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0; color: #fff; }
+  .vitrine__foto, .vitrine__foto img { display: block; width: 100%; height: 100%; }
+  .vitrine__foto img { object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .vitrine a:hover img { transform: scale(1.04); }
+  .vitrine__nome { position: absolute; left: 0; bottom: 0; display: block; max-width: 100%; background: var(--p-ink); color: var(--p-bg); font-size: 14px; line-height: 20px; padding: 10px 14px 4px 12px; border-radius: 0 var(--r-lg) 0 0; }
+  .vitrine__nome b { display: block; font-weight: 600; }
+  .vitrine a:focus-visible { outline: 3px solid var(--p-accent); outline-offset: 3px; }
+  @media (max-width: 1023px) { .hero--vitrine .hero__text { grid-template-columns: 1fr; row-gap: 24px; } }
+  @media (max-width: 639px) {
+    main > .hero.hero--vitrine { height: auto; min-height: 100svh; padding-top: calc(var(--nav) + 28px); }
+    .hero--vitrine > .wrap > .hero-text { gap: 28px; }
+    .vitrine { flex: 0 0 290px; grid-template-columns: 1fr 1.15fr .95fr; column-gap: 8px; border-bottom-width: 10px; }
+    .vitrine li:nth-child(n+4) { display: none; }
+    .vitrine__nome { font-size: 12px; line-height: 17px; padding: 8px 8px 4px; }
+  }
+  /* the closing: the visitor packs the box */
+  main > section.monta { height: auto; min-height: 0; padding: 112px 0 96px; }
+  .monta > .wrap { height: auto; }
+  .monta__form { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 6vw, 96px); row-gap: 56px; align-items: start; }
+  .monta__topo { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+  .monta__topo h2 { margin: 0; font: italic 400 clamp(46px, 6.4vw, 100px)/.95 var(--font-display); font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.04em; }
+  @media (min-width: 1024px) { .monta__topo h2 { font-size: clamp(46px, 5.8vw, 92px); white-space: nowrap; } }
+  .monta__caixa:has(.caixa:empty) { display: none; }
+  .monta__topo p { margin: 0; font-size: 18px; line-height: 28px; max-width: 46ch; }
+  .sabores { list-style: none; margin: 0; padding: 0; }
+  .sabor { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line-strong); }
+  .sabor svg { display: block; width: 56px; height: 56px; }
+  .sabor__nome { font-size: 18px; line-height: 24px; font-weight: 500; }
+  .sabor__nome small { display: block; font-size: 15px; font-weight: 400; color: var(--p-inv-muted); }
+  .passo { display: inline-flex; align-items: center; }
+  .passo button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--p-bg); background: none; color: var(--p-bg); font: 400 22px/1 var(--font-text); cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+  .passo button:hover:not(:disabled) { background: var(--p-bg); color: var(--p-ink); }
+  .passo button:active:not(:disabled) { transform: scale(.93); }
+  .passo button:disabled { opacity: .35; cursor: default; }
+  .passo button:focus-visible, .passo input:focus-visible { outline: 2px solid var(--p-bg); outline-offset: 3px; }
+  .passo input { width: 44px; height: 44px; border: 0; background: none; color: inherit; text-align: center; font: 500 18px/1 var(--font-text); font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+  .passo input::-webkit-inner-spin-button { appearance: none; }
+  .monta__bolo { margin-top: 28px; }
+  .monta select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23f7c3d3' stroke-width='1.4'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px; }
+  .monta select option { color: #3a1610; background: #fff; }
+  .caixa { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(4px, .7vw, 10px); padding: clamp(12px, 1.8vw, 26px); background: #fbe3ea; border: clamp(8px, 1vw, 14px) solid #f2aec3; border-radius: 10px; box-shadow: inset 0 0 0 1px rgb(58 22 16 / .12), inset 0 10px 24px rgb(58 22 16 / .16), 0 30px 60px -20px rgb(0 0 0 / .55); }
+  .caixa > * { aspect-ratio: 1; }
+  .caixa .vago { position: relative; }
+  .caixa .vago::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 1.5px dashed rgb(176 18 76 / .34); }
+  .caixa svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 3px rgb(58 22 16 / .28)); }
+  .caixa .novo { animation: pousa .32s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes pousa { from { transform: translateY(-14px) scale(.7); opacity: 0; } }
+  .monta__total { margin: 24px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 18px; }
+  .monta__total b { font: 400 clamp(40px, 4.6vw, 68px)/1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .monta__dados { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--gutter); align-items: start; padding-top: 40px; border-top: 1px solid var(--line-strong); }
+  .monta__dados .btn { grid-column: span 1; height: 56px; justify-content: center; font-size: 18px; }
+  .monta__dados .note { grid-column: 2 / -1; align-self: center; margin: 0; }
+  .monta__dados .form__status:not(:empty) { font-size: 16px; }
+  .monta .field__error { color: #ffb8a8; }
+  .monta .field :is(input, select)[aria-invalid="true"] { border-color: #ff9d8a; }
+  @media (max-width: 1023px) { .monta__form { grid-template-columns: 1fr; row-gap: 36px; } .monta__topo { grid-template-columns: 1fr; row-gap: 16px; } .monta__dados { grid-template-columns: 1fr 1fr; } .monta__dados :is(.btn, .note) { grid-column: 1 / -1; } .monta__caixa { max-width: 620px; } }
+  @media (max-width: 639px) { main > section.monta { padding: 72px 0 64px; } .monta__dados { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .caixa .novo { animation: none; } }
+  /* the paper lace: the box's lining closes the page */
+  .fim--renda { background: var(--p-bg); }
+  .renda { height: 24px; margin-bottom: 44px; background: radial-gradient(circle at 24px 0, transparent 7px, #3a1610 7.5px 10px, transparent 10.5px 14px, transparent 14px), radial-gradient(circle at 24px 0, #3a1610 23px, transparent 23.6px); background-size: 48px 24px; }
+</style>
 </head>
 <body>
 <!-- type: place (confeitaria por encomenda)
@@ -153,7 +245,7 @@
       <div class="nav__item"><a class="nav__link" href="#visit">Onde estamos</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#contact">Fazer encomenda</a>
+      <a class="btn btn--primary" href="#pedido">Fazer encomenda</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -162,14 +254,22 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="Fileiras de brigadeiros e docinhos de chocolate em forminhas" style="--ly-pos: 50% 45%" fetchpriority="high" data-source="stand-in" data-subject="docinhos">
+  <section class="hero hero--vitrine" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">Bolos e doces por encomenda no América</h1>
-        <p class="hero__lead">Feitos no dia e entregues na sua festa. Brigadeiro a partir de R$ 2,80, em Joinville.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#contact">Fazer encomenda<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        <h1 id="hero-h">Bolos e doces <em>por encomenda</em> no América</h1>
+        <div class="vitrine__lado">
+          <p class="hero__lead">Feitos no dia e entregues na sua festa. Brigadeiro a partir de R$ 2,80, em Joinville.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="#pedido">Fazer encomenda<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
       </div>
+      <ul class="vitrine" aria-label="Alguns dos doces, com preço de exemplo">
+        <li style="--h: 78%"><a href="#pedido"><span class="vitrine__foto"><img src="img/brigadeiros.webp" alt="Bandeja de brigadeiros em forminhas brancas" width="750" height="1000" fetchpriority="high" style="object-position: 50% 60%"></span><span class="vitrine__nome">Brigadeiro<b>R$ 2,80</b></span></a></li>
+        <li style="--h: 100%"><a href="#pedido"><span class="vitrine__foto"><img src="img/aniversario.webp" alt="Bolo de aniversário branco com morangos e velas acesas" style="object-position: 50% 72%"></span><span class="vitrine__nome">Bolo de aniversário<b>a partir de R$&nbsp;89</b></span></a></li>
+        <li style="--h: 66%"><a href="#pedido"><span class="vitrine__foto"><img src="img/cupcake.webp" alt="Cupcake com cobertura rosa em forminha rosa" style="object-position: 50% 62%"></span><span class="vitrine__nome">Cupcake<b>R$ 9,50</b></span></a></li>
+        <li style="--h: 86%"><a href="#pedido"><span class="vitrine__foto"><img src="img/bolo.webp" alt="Fatia de bolo de chocolate em camadas" style="object-position: 50% 66%"></span><span class="vitrine__nome">Fatia de chocolate<b>R$ 14,90</b></span></a></li>
+        <li style="--h: 72%"><a href="#pedido"><span class="vitrine__foto"><img src="img/kit.webp" alt="Cupcakes com cobertura rosa e cereja" style="object-position: 50% 60%"></span><span class="vitrine__nome">Kit festa<b>a partir de R$&nbsp;249</b></span></a></li>
+      </ul>
     </div></div>
   </section>
 
@@ -284,71 +384,104 @@
       </div>
     </div>
   </section>
-  <section class="section" id="pedido" aria-labelledby="pedido-h">
+  <section class="monta ground-inverse" id="pedido" aria-labelledby="pedido-h">
     <div class="wrap">
-      <div class="head-row"><h2 id="pedido-h">Peça sua encomenda</h2><p class="note">Respondemos no mesmo dia com o valor e a data de entrega.</p></div>
-      <div class="grid grid--top">
-        <div class="form-panel span-6">
-          <form class="form" action="#" method="post" data-demo data-fix="Corrija {n} campo(s) destacado(s)." data-sent="Pedido recebido. Este é um site de exemplo: nada foi enviado. No site de um cliente, o pedido chega direto para ele." novalidate>
-            <div class="field"><label for="p-name">Nome</label>
-              <input id="p-name" name="nome" type="text" autocomplete="name" required aria-describedby="p-name-err">
-              <p class="field__error" id="p-name-err" hidden>Escreva seu nome.</p></div>
-            <div class="field"><label for="p-tel">WhatsApp</label>
-              <input id="p-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-tel-err">
-              <p class="field__error" id="p-tel-err" hidden>Escreva um número com DDD.</p></div>
-            <div class="field"><label for="p-oque">O que você quer encomendar</label>
-              <input id="p-oque" name="encomenda" type="text" autocomplete="off" required aria-describedby="p-oque-err">
-              <p class="field__error" id="p-oque-err" hidden>Conte o que quer, como bolo de 2 kg de ninho com morango.</p></div>
-            <div class="field"><label for="p-data">Data da festa</label>
-              <input id="p-data" name="data" type="text" autocomplete="off" required aria-describedby="p-data-err">
-              <p class="field__error" id="p-data-err" hidden>Escreva a data, com pelo menos 3 dias de antecedência.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Enviar pedido</button></div>
-            <p class="form__status" role="status" data-form-status></p>
-          </form>
+      <form class="form monta__form" action="#" method="post" data-demo data-fix="Corrija {n} campo(s) destacado(s)." data-sent="Pedido recebido. Este é um site de exemplo: nada foi enviado. No site de um cliente, o pedido chega direto para ele." novalidate>
+        <div class="monta__topo"><h2 id="pedido-h">Monte sua caixa</h2><p>Escolha até 24 docinhos e veja o total na hora. Quer bolo, kit festa ou casamento? É só contar no recado.</p></div>
+        <div class="monta__escolha">
+          <ul class="sabores">
+            <li class="sabor" data-doce="tradicional" data-preco="280"><span class="sabor__doce" aria-hidden="true"></span><label class="sabor__nome" for="q-tradicional">Brigadeiro tradicional<small>R$ 2,80</small></label>
+              <span class="passo"><button type="button" data-menos aria-label="Tirar um: Brigadeiro tradicional">−</button><input id="q-tradicional" name="tradicional" type="number" inputmode="numeric" min="0" max="24" value="6"><button type="button" data-mais aria-label="Pôr mais um: Brigadeiro tradicional">+</button></span></li>
+            <li class="sabor" data-doce="pistache" data-preco="390"><span class="sabor__doce" aria-hidden="true"></span><label class="sabor__nome" for="q-pistache">Brigadeiro de pistache<small>R$ 3,90</small></label>
+              <span class="passo"><button type="button" data-menos aria-label="Tirar um: Brigadeiro de pistache">−</button><input id="q-pistache" name="pistache" type="number" inputmode="numeric" min="0" max="24" value="4"><button type="button" data-mais aria-label="Pôr mais um: Brigadeiro de pistache">+</button></span></li>
+            <li class="sabor" data-doce="beijinho" data-preco="280"><span class="sabor__doce" aria-hidden="true"></span><label class="sabor__nome" for="q-beijinho">Beijinho de coco<small>R$ 2,80</small></label>
+              <span class="passo"><button type="button" data-menos aria-label="Tirar um: Beijinho de coco">−</button><input id="q-beijinho" name="beijinho" type="number" inputmode="numeric" min="0" max="24" value="4"><button type="button" data-mais aria-label="Pôr mais um: Beijinho de coco">+</button></span></li>
+            <li class="sabor" data-doce="bicho" data-preco="280"><span class="sabor__doce" aria-hidden="true"></span><label class="sabor__nome" for="q-bicho">Bicho de pé<small>R$ 2,80</small></label>
+              <span class="passo"><button type="button" data-menos aria-label="Tirar um: Bicho de pé">−</button><input id="q-bicho" name="bicho" type="number" inputmode="numeric" min="0" max="24" value="2"><button type="button" data-mais aria-label="Pôr mais um: Bicho de pé">+</button></span></li>
+          </ul>
+          <div class="field monta__bolo"><label for="p-bolo">Vai um bolo junto?</label>
+            <select id="p-bolo" name="bolo"><option data-preco="0">Só os docinhos</option><option data-preco="8900">Chocolate, 1 kg, R$ 89</option><option data-preco="9800">Ninho com morango, 1 kg, R$ 98</option><option data-preco="10500">Red velvet, 1 kg, R$ 105</option><option data-preco="14000">Naked cake, 1,5 kg, R$ 140</option></select></div>
         </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.25"><img src="img/kit.webp" alt="Cupcakes com cobertura rosa e cereja num prato branco" loading="lazy"></figure>
-      </div>
+        <div class="monta__caixa">
+          <div class="caixa" aria-hidden="true"></div>
+          <p class="monta__total" role="status"><span data-conta></span><b data-total>Preços ao lado</b></p>
+        </div>
+        <div class="monta__dados">
+          <div class="field"><label for="p-name">Nome</label><input id="p-name" name="nome" type="text" autocomplete="name" required aria-describedby="p-name-err"><p class="field__error" id="p-name-err" hidden>Escreva seu nome.</p></div>
+          <div class="field"><label for="p-tel">WhatsApp</label><input id="p-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-tel-err"><p class="field__error" id="p-tel-err" hidden>Escreva um número com DDD.</p></div>
+          <div class="field"><label for="p-data">Data da festa</label><input id="p-data" name="data" type="text" autocomplete="off" required aria-describedby="p-data-err"><p class="field__error" id="p-data-err" hidden>Escreva a data, com pelo menos 3 dias de antecedência.</p></div>
+          <div class="field"><label for="p-recado">Recado (opcional)</label><input id="p-recado" name="recado" type="text" autocomplete="off"></div>
+          <button class="btn btn--primary" type="submit">Enviar pedido</button>
+          <p class="note">A confeitaria confirma o valor e a entrega no mesmo dia. Preços de exemplo.</p>
+          <p class="form__status" role="status" data-form-status></p>
+        </div>
+      </form>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="fim fim--renda">
+  <div class="renda" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="closing__cta close--photo">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Faça sua encomenda</h2><p class="t-lead">Conte a data, o tamanho e o sabor. Respondemos no mesmo dia.</p></div>
-        <a class="btn btn--primary" href="#pedido">Fazer encomenda<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <div class="close__media"><img src="img/fim.webp" alt="Três cupcakes com cobertura branca e cereja sobre uma mesa com confeitos" loading="lazy" style="--pos: 50% 55%" data-source="stand-in" data-subject="cupcakes"></div>
+    <div class="fim__linha">
+      <a class="nav__logo" href="#top" aria-label="Doce Ana, início">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M17 4c1 5-1 9-6 13" fill="none" stroke="#3a1610" stroke-width="2" stroke-linecap="round"/><path d="M17 4c3 1 7 1 9-2-2 4-5 5-9 2z" fill="#3a1610"/><circle cx="11" cy="21" r="8" fill="#b0124c"/><circle cx="8.5" cy="18.5" r="2" fill="#f7c3d3" opacity=".8"/></svg>
+      <span class="logo-name">Doce <b>Ana</b></span>
+    </a>
+      <address>Retirada no bairro América<br>Joinville<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Am%C3%A9rica%2C%20Joinville%20SC">Traçar rota</a></address>
+      <p>Terça a sexta, 9h às 18h<br>Sábado, 9h às 14h<br>Domingo e segunda, fechado</p>
+      <p><a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-doce-ana-rodape" href="https://wa.me/5547988178968">Quero um site assim</a></p>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top" aria-label="Doce Ana, início">
-            <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M17 4c1 5-1 9-6 13" fill="none" stroke="#3a1610" stroke-width="2" stroke-linecap="round"/><path d="M17 4c3 1 7 1 9-2-2 4-5 5-9 2z" fill="#3a1610"/><circle cx="11" cy="21" r="8" fill="#b0124c"/><circle cx="8.5" cy="18.5" r="2" fill="#f7c3d3" opacity=".8"/></svg>
-            <span class="logo-name">Doce <b>Ana</b></span>
-          </a>
-          <p class="footer__lede">Bolos e doces por encomenda no bairro América, em Joinville.</p>
-        </div>
-        <div class="span-3 footer__col"><h3>Onde estamos</h3><ul><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Am%C3%A9rica%2C%20Joinville%20SC">Bairro América, Joinville</a></li><li><a href="#visit">Horários</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Navegue</h3><ul><li><a href="#vitrine">Doces e preços</a></li><li><a href="#encomendas">Encomendas</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Site</h3><ul><li><a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-doce-ana-rodape" href="https://wa.me/5547988178968">Quero um site assim</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Doce Ana, projeto conceito de Luiz Vinicius</span>
-        <a href="../privacidade/">Política de privacidade</a>
-        <details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Ediglecio Lêla (docinhos e brigadeiros), Jr R (bancada), Felippe Lopes (brigadeiro), Naz Khan (cupcake), Will Echols (fatia de bolo), Jonathan Borba (docinhos finos), Alexander Mass (aniversário), Sara Cervera (cupcakes), David Holifield (casamento), no Unsplash, sob a Licença Unsplash.</p></details>
-      </div>
-    </div>
+    <div class="fim__legal"><span>&copy; 2026 Doce Ana, projeto conceito de Luiz Vinicius. <a href="../privacidade/">Política de privacidade</a></span><details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Ediglecio Lêla (docinhos e brigadeiros), Jr R (bancada), Felippe Lopes (brigadeiro), Naz Khan (cupcake), Will Echols (fatia de bolo), Jonathan Borba (docinhos finos), Alexander Mass (aniversário), Sara Cervera (cupcakes), David Holifield (casamento), no Unsplash, sob a Licença Unsplash.</p></details></div>
   </div>
 </footer>
 
 <nav class="actionbar" aria-label="Ações rápidas">
-  <a class="btn btn--primary" href="#contact">Fazer encomenda</a>
+  <a class="btn btn--primary" href="#pedido">Fazer encomenda</a>
 </nav>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
+<script>
+/* monte sua caixa: desenha os docinhos, enche a caixa e soma o total */
+(() => {
+  const form = document.querySelector('.monta__form'); if (!form) return;
+  const CABE = 24, caixa = form.querySelector('.caixa'), linhas = [...form.querySelectorAll('.sabor')], bolo = form.querySelector('#p-bolo');
+  const conta = form.querySelector('[data-conta]'), total = form.querySelector('[data-total]');
+  const tons = { tradicional: ['#4a2415', '#74391f', '#8d4a28'], pistache: ['#8fa257', '#b3c47b', '#f1f0c4'], beijinho: ['#f3e6cf', '#fffaf0', '#ffffff'], bicho: ['#e2709a', '#f39bb9', '#ffe3ec'] };
+  const forma = { tradicional: '#d9a441', pistache: '#7b2f3d', beijinho: '#b0124c', bicho: '#7a3a22' };
+  const doce = tipo => {
+    const [base, luz, grao] = tons[tipo]; let g = '', a = 0;
+    for (let i = 0; i < 26; i++) { a += 2.4; const r = 1.6 + i * .42, x = 24 + Math.cos(a) * r, y = 24 + Math.sin(a) * r;
+      g += tipo === 'tradicional' ? `<path d="M${(x - 1.3).toFixed(1)} ${y.toFixed(1)}h2.6" transform="rotate(${i * 47} ${x.toFixed(1)} ${y.toFixed(1)})" stroke="${grao}" stroke-width="1.15" stroke-linecap="round"/>` : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tipo === 'bicho' ? .55 : .75}" fill="${grao}" opacity=".85"/>`; }
+    if (tipo === 'beijinho') g += '<path d="M24 24l2.6-3.4" stroke="#4a2415" stroke-width="1.6" stroke-linecap="round"/><circle cx="23.6" cy="24.5" r="1.9" fill="#4a2415"/>';
+    return `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="${forma[tipo]}"/><circle cx="24" cy="24" r="20" fill="none" stroke="${forma[tipo]}" stroke-width="4.4" stroke-dasharray="3.3 1.3"/><circle cx="24" cy="24" r="16.6" fill="#000" opacity=".18"/><circle cx="24" cy="23.6" r="14.6" fill="${base}"/><ellipse cx="20" cy="18.6" rx="8.4" ry="6.4" fill="${luz}" opacity=".7"/>${g}</svg>`;
+  };
+  linhas.forEach(l => { l.querySelector('.sabor__doce').innerHTML = doce(l.dataset.doce); });
+  const lugares = Array.from({ length: CABE }, () => { const v = document.createElement('span'); v.dataset.tem = ''; caixa.append(v); return v; });
+  const campo = l => l.querySelector('input'), qtd = l => Math.max(0, Math.min(CABE, parseInt(campo(l).value, 10) || 0));
+  let pronta = false;
+  const mostra = () => {
+    const fila = []; let soma = Number(bolo.selectedOptions[0].dataset.preco) || 0;
+    linhas.forEach(l => { const n = Math.min(qtd(l), CABE - fila.length); if (campo(l).value !== '' && n !== Number(campo(l).value)) campo(l).value = n; for (let i = 0; i < n; i++) fila.push(l.dataset.doce); soma += n * Number(l.dataset.preco); });
+    lugares.forEach((v, i) => { const t = fila[i] || 'vago'; if (v.dataset.tem === t) return; v.dataset.tem = t; v.className = t === 'vago' ? 'vago' : pronta ? 'novo' : ''; v.innerHTML = t === 'vago' ? '' : doce(t); });
+    linhas.forEach(l => { l.querySelector('[data-menos]').disabled = qtd(l) === 0; l.querySelector('[data-mais]').disabled = fila.length >= CABE; });
+    conta.textContent = fila.length === CABE ? 'Caixa cheia: 24 docinhos' : `${fila.length} de ${CABE} docinhos`;
+    total.textContent = (soma / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    pronta = true;
+  };
+  linhas.forEach(l => {
+    l.querySelector('[data-mais]').addEventListener('click', () => { campo(l).value = qtd(l) + 1; mostra(); });
+    l.querySelector('[data-menos]').addEventListener('click', () => { campo(l).value = qtd(l) - 1; mostra(); });
+    campo(l).addEventListener('input', mostra); campo(l).addEventListener('blur', () => { campo(l).value = qtd(l); mostra(); });
+  });
+  bolo.addEventListener('change', mostra); form.addEventListener('reset', () => setTimeout(mostra)); mostra();
+})();
+</script>
+<script>
+/* no celular, a barra fixa sai quando o formulário do fim aparece */
+(() => { const f = document.querySelector('.monta'), r = document.documentElement; if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => r.classList.toggle('no-fecho', e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '0px 0px -25% 0px' }).observe(f); })();
+</script>
 <script defer src="/js/lv.js"></script>
 </body>
 </html>

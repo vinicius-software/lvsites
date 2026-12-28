@@ -106,6 +106,84 @@
   @media (max-width: 1023px) { .hero--place { --photo: min(56vw, 46svh); } }
   footer.closing .close__word { margin-top: 48px; }
 </style>
+<style>
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* the last band: one line of facts, no second call to action */
+  .fim { padding-bottom: calc(28px + var(--bar, 0px)); font-size: 15px; line-height: 24px; }
+  .fim .wrap { height: auto; }
+  .fim__linha { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; align-items: start; }
+  .fim__linha > :nth-child(1) { grid-column: span 4; }
+  .fim__linha > :nth-child(2), .fim__linha > :nth-child(3) { grid-column: span 3; }
+  .fim__linha > :nth-child(4) { grid-column: span 2; }
+  .fim p, .fim address { margin: 0; font-style: normal; }
+  .fim a:not(.nav__logo) { text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+  .fim a:hover { text-decoration-color: currentColor; }
+  .fim__legal { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 13px; line-height: 20px; opacity: .82; }
+  .fim__legal details { max-width: 72ch; }
+  .fim__legal summary { cursor: pointer; }
+  .fim .credits, .fim .credits summary { color: inherit; }
+  .no-fecho .actionbar { display: none; } .no-fecho .fim { --bar: 0px; }
+  @media (max-width: 1023px) { .fim__linha > :nth-child(n) { grid-column: span 6; } }
+  @media (max-width: 639px) { .fim__linha > :nth-child(1), .fim__linha > :nth-child(4) { grid-column: 1 / -1; } .fim__linha > :nth-child(3) { font-size: 14px; } }
+  /* the opening: four blocks locked together like parts on a bench */
+  main > .hero.hero--blocos { height: 100vh; height: 100svh; min-height: 680px; padding: var(--nav) 0 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; background: var(--p-inv-bg); }
+  .bloco { margin: 0; min-width: 0; }
+  .bloco--foto { grid-area: 1 / 1; position: relative; overflow: hidden; }
+  .bloco--foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .bloco--titulo { grid-area: 2 / 1; background: var(--p-inv-bg); color: var(--p-inv-ink); padding: 40px 40px 48px max(24px, calc((100vw - var(--wrap-w, 1200px)) / 2)); display: flex; align-items: flex-end; }
+  .hero--blocos h1 { margin: 0; font-size: clamp(42px, 5.9vw, 100px); font-weight: 600; line-height: .96; letter-spacing: -.045em; text-wrap: balance; }
+  .bloco--chamada { grid-area: 1 / 2; background: var(--p-accent); color: #fff; padding: clamp(24px, 3vw, 48px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .hero--blocos .hero__lead { margin: 0; color: #fff; font-size: clamp(21px, 2.1vw, 34px); line-height: 1.24; font-weight: 500; letter-spacing: -.02em; }
+  .bloco--chamada .btn { background: var(--p-inv-bg); color: #fff; height: 56px; padding-inline: 28px; font-size: 18px; }
+  .bloco--chamada .btn:hover { background: #000; }
+  .bloco--fatos { grid-area: 2 / 2; background: var(--p-bg); color: var(--p-ink); display: grid; align-content: stretch; }
+  .bloco--fatos > div { padding: 14px clamp(24px, 3vw, 48px); display: flex; flex-direction: column; justify-content: center; border-top: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent); }
+  .bloco--fatos > div:first-child { border-top: 0; }
+  .bloco--fatos dd { margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -.02em; }
+  .bloco--fatos dt { font-size: 15px; line-height: 22px; color: var(--p-muted); }
+  @media (max-width: 1023px) {
+    main > .hero.hero--blocos { height: auto; min-height: 0; grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: auto; }
+    .bloco { grid-area: auto !important; } .bloco--foto { height: clamp(220px, 34svh, 420px); }
+    .bloco--titulo { padding: 28px 24px 32px; } .bloco--chamada { padding: 24px; gap: 24px; }
+    .bloco--fatos { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bloco--fatos > div { padding: 16px 12px 18px; border-top: 0; border-left: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent); justify-content: flex-start; } .bloco--fatos > div:first-child { border-left: 0; padding-left: 24px; } .bloco--fatos dd { font-size: 17px; line-height: 22px; } .bloco--fatos dt { font-size: 13px; line-height: 18px; }
+  }
+  /* the closing: the workshop's order sheet, filled in by the client */
+  main > section.os { height: auto; min-height: 0; padding: 104px 0 112px; background: var(--p-accent); color: #fff; }
+  .os > .wrap { height: auto; display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .os__chamada { position: sticky; top: calc(var(--nav) + 40px); display: grid; gap: 28px; }
+  .os h2 { margin: 0; font-size: clamp(42px, 5.2vw, 84px); font-weight: 600; line-height: .95; letter-spacing: -.045em; text-wrap: balance; }
+  .os__chamada p { margin: 0; font-size: 19px; line-height: 29px; max-width: 34ch; }
+  .motor { width: min(100%, 440px); margin-top: 20px; color: #fff; }
+  .folha { display: block; background: #fbfbf8; color: var(--p-ink); --ink: var(--p-ink); --muted: var(--p-muted); --bg: #fbfbf8; border-radius: 4px; box-shadow: 0 34px 60px -28px rgb(60 18 0 / .6); font-size: 16px; }
+  .folha__topo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 24px 28px 20px; border-bottom: 3px solid var(--p-ink); }
+  .folha__topo b { font-size: 22px; letter-spacing: -.02em; font-weight: 600; } .folha__topo span { color: var(--p-muted); font-size: 15px; }
+  .folha__servicos { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .folha__servicos legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .folha__servicos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; }
+  .folha__servicos li { margin: 0; border-bottom: 1px solid #cfcfc8; } .folha__servicos li:nth-child(n+6) { border-left: 1px solid #cfcfc8; }
+  .folha__servicos label { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 8px 20px 8px 28px; cursor: pointer; transition: background .15s; }
+  .folha__servicos li:nth-child(n+6) label { padding: 8px 28px 8px 20px; }
+  .folha__servicos label:hover { background: #f1f0ea; } .folha__servicos label:has(:checked) { background: #f9e6dc; }
+  .folha__servicos label b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .folha__servicos input { appearance: none; width: 22px; height: 22px; margin: 0; border: 2px solid var(--p-ink); border-radius: 2px; background: #fff; display: grid; place-items: center; cursor: pointer; }
+  .folha__servicos input::before { content: ""; width: 14px; height: 14px; background: linear-gradient(45deg, transparent 43%, #c2501b 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, #c2501b 43% 57%, transparent 57%); transform: scale(0); transition: transform .16s cubic-bezier(.2,1.4,.4,1); }
+  .folha__servicos input:checked::before { transform: scale(1.25); }
+  .folha__servicos input:focus-visible { outline: 2px solid #c2501b; outline-offset: 3px; }
+  .folha__soma { margin: 0; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--p-inv-bg); color: #fff; font-weight: 500; }
+  .folha__soma small { display: block; font-weight: 400; font-size: 14px; color: #b9bab7; }
+  .folha__soma b { font-size: clamp(32px, 3.4vw, 50px); line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .folha__dados { display: grid; grid-template-columns: 1fr 1fr; }
+  .folha .field { display: block; padding: 14px 20px 10px 28px; border-bottom: 1px solid #cfcfc8; } .folha .field:nth-child(even) { border-left: 1px solid #cfcfc8; padding: 14px 28px 10px 20px; }
+  .folha .field:focus-within { background: #fff; box-shadow: inset 0 -3px 0 #c2501b; }
+  .folha .field label { display: block; font-size: 14px; color: var(--p-muted); }
+  .folha .field input { width: 100%; height: 36px; border: 0; background: none; padding: 0; font: 500 19px/1.2 var(--font-text); color: var(--p-ink); outline: 0; border-radius: 0; }
+  .folha .field input[aria-invalid="true"] { border: 0; } .folha .field:has([aria-invalid="true"]) { box-shadow: inset 0 -3px 0 #b3261e; } .folha .field__error { margin: 4px 0 4px; color: #a3211a; }
+  .folha__envio { padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; } .folha__envio .btn { height: 56px; padding-inline: 28px; font-size: 18px; } .folha__envio p { margin: 0; font-size: 15px; color: var(--p-muted); }
+  .folha .form__status:not(:empty) { margin: 0; padding: 0 28px 24px; font-size: 16px; color: var(--p-ink); }
+  @media (max-width: 1023px) { .os > .wrap { grid-template-columns: 1fr; row-gap: 40px; } .os__chamada { position: static; } .motor { width: min(78%, 360px); margin-top: 4px; } }
+  @media (max-width: 639px) { main > section.os { padding: 72px 0; } .folha__servicos ul { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } .folha__servicos li:nth-child(n+6) { border-left: 0; } .folha__servicos li:nth-child(n) label { padding: 8px 18px; } .folha__dados { grid-template-columns: 1fr; } .folha .field:nth-child(n) { border-left: 0; padding: 12px 18px 10px; } .folha__topo, .folha__soma, .folha__envio { padding-inline: 18px; } .folha__envio .btn { width: 100%; justify-content: center; } }
+  .fim--chao { padding-top: 56px; }
+</style>
 </head>
 <body>
 <!-- type: place (oficina mecânica, trade workshop)
@@ -159,15 +237,11 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="Oficina com elevadores vermelhos, um carro preto no box e ferramentas nas bancadas" style="--ly-pos: 50% 58%" fetchpriority="high" data-source="stand-in" data-subject="a oficina">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Oficina mecânica no Boa Vista, Joinville</h1>
-        <p class="hero__lead">Revisão completa por <span data-assumed>R$ 290</span>, com o orçamento aprovado por você antes de qualquer serviço.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#agendar">Agendar revisão<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
-      </div>
-    </div></div>
+  <section class="hero hero--blocos" aria-labelledby="hero-h">
+    <div class="bloco bloco--foto"><img src="img/hero.webp" alt="Oficina com elevadores vermelhos, um carro preto no box e ferramentas nas bancadas" width="1800" height="1200" fetchpriority="high"></div>
+    <div class="bloco bloco--titulo"><h1 id="hero-h">Oficina mecânica no Boa Vista, Joinville</h1></div>
+    <div class="bloco bloco--chamada"><p class="hero__lead">Revisão completa por <span data-assumed>R$&nbsp;290</span>, com o orçamento aprovado por você antes de qualquer serviço.</p><a class="btn btn--primary" href="#agendar">Agendar revisão<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    <dl class="bloco bloco--fatos"><div><dd>40 itens</dd><dt>conferidos na revisão completa</dt></div><div><dd>No mesmo dia</dd><dt>se o carro chegar até as 9h</dt></div><div><dd>3 meses</dd><dt>de garantia na mão de obra</dt></div></dl>
   </section>
 
   <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
@@ -273,64 +347,43 @@
       </div>
     </div>
   </section>
-  <section class="section" id="agendar" aria-labelledby="agendar-h">
+  <section class="os" id="agendar" aria-labelledby="agendar-h">
     <div class="wrap">
-      <div class="head-row"><h2 id="agendar-h">Agende uma revisão</h2><p class="note">Confirmamos pelo WhatsApp no mesmo dia.</p></div>
-      <div class="grid grid--top">
-        <div class="form-panel span-6">
-          <form class="form" action="#" method="post" data-demo data-fix="Corrija {n} campo(s) destacado(s)." data-sent="Pedido recebido. Este é um site de exemplo: nada foi enviado. No site de um cliente, o pedido chega direto para ele." novalidate>
-            <div class="field-row">
-              <div class="field"><label for="f-name">Nome</label>
-                <input id="f-name" name="nome" type="text" autocomplete="name" required aria-describedby="f-name-err">
-                <p class="field__error" id="f-name-err" hidden>Escreva seu nome.</p></div>
-              <div class="field"><label for="f-tel">WhatsApp</label>
-                <input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
-                <p class="field__error" id="f-tel-err" hidden>Escreva um número com DDD.</p></div>
-            </div>
-            <div class="field"><label for="f-carro">Carro e ano</label>
-              <input id="f-carro" name="carro" type="text" autocomplete="off" required aria-describedby="f-carro-err">
-              <p class="field__error" id="f-carro-err" hidden>Escreva o modelo e o ano, como Onix 2019.</p></div>
-            <div class="field"><label for="f-serv">Serviço</label>
-              <input id="f-serv" name="servico" type="text" autocomplete="off" required aria-describedby="f-serv-err">
-              <p class="field__error" id="f-serv-err" hidden>Escreva o serviço, como troca de óleo.</p></div>
-            <div class="field"><label for="f-dia">Dia preferido</label>
-              <input id="f-dia" name="dia" type="text" autocomplete="off" required aria-describedby="f-dia-err">
-              <p class="field__error" id="f-dia-err" hidden>Escreva o dia que prefere trazer o carro.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Agendar revisão</button></div>
-            <p class="form__status" role="status" data-form-status></p>
-          </form>
-        </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="img/chaves.webp" alt="Chaves combinadas penduradas num painel perfurado da oficina" loading="lazy" style="--pos: 50% 40%" data-source="stand-in" data-subject="as ferramentas"></figure>
+      <div class="os__chamada">
+        <h2 id="agendar-h">Abra sua ordem de serviço</h2>
+        <p>Marque o que o carro precisa. Você vê a mão de obra na hora e nada é feito antes do seu ok.</p>
+        <svg class="motor" viewBox="0 0 420 150" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M250 28h150M250 122h150M400 28v94"/><circle cx="76" cy="75" r="62" opacity=".45"/><circle cx="76" cy="75" r="9" fill="currentColor"/><g data-manivela><path d="M76 75 118 75" stroke-width="16" stroke-linecap="round"/></g><path data-haste stroke-width="13" stroke-linecap="round" d="M118 75 288 75"/><circle data-pino cx="118" cy="75" r="13" fill="#c2501b"/><g data-pistao><rect x="262" y="34" width="62" height="82" rx="5" fill="#c2501b"/><path d="M308 34v82M316 34v82" stroke-width="2.5"/><circle cx="288" cy="75" r="10" fill="currentColor"/></g></svg>
       </div>
+      <form class="form folha" action="#" method="post" data-demo data-fix="Corrija {n} campo(s) destacado(s)." data-sent="Pedido recebido. Este é um site de exemplo: nada foi enviado. No site de um cliente, o pedido chega direto para ele." novalidate>
+        <div class="folha__topo"><b>Oficina Biela</b><span>Boa Vista, Joinville</span></div>
+        <fieldset class="folha__servicos"><legend>Serviços</legend><ul><li><label><input type="checkbox" name="servico" value="Troca de óleo e filtro" data-preco="180"><span>Troca de óleo e filtro</span><b>R$ 180</b></label></li><li><label><input type="checkbox" name="servico" value="Revisão completa" data-preco="290" checked><span>Revisão completa</span><b>R$ 290</b></label></li><li><label><input type="checkbox" name="servico" value="Correia dentada" data-preco="420"><span>Correia dentada</span><b>R$ 420</b></label></li><li><label><input type="checkbox" name="servico" value="Limpeza de bicos" data-preco="160"><span>Limpeza de bicos</span><b>R$ 160</b></label></li><li><label><input type="checkbox" name="servico" value="Teste de bateria" data-preco="40"><span>Teste de bateria</span><b>R$ 40</b></label></li><li><label><input type="checkbox" name="servico" value="Pastilhas dianteiras" data-preco="140"><span>Pastilhas dianteiras</span><b>R$ 140</b></label></li><li><label><input type="checkbox" name="servico" value="Discos e pastilhas" data-preco="260"><span>Discos e pastilhas</span><b>R$ 260</b></label></li><li><label><input type="checkbox" name="servico" value="Amortecedores" data-preco="220"><span>Amortecedores</span><b>R$ 220</b></label></li><li><label><input type="checkbox" name="servico" value="Alinhamento" data-preco="80"><span>Alinhamento</span><b>R$ 80</b></label></li><li><label><input type="checkbox" name="servico" value="Balanceamento" data-preco="60"><span>Balanceamento</span><b>R$ 60</b></label></li></ul></fieldset>
+        <p class="folha__soma" role="status"><span>Mão de obra<small>Preços de exemplo, peças à parte</small></span><b data-soma>R$ 290</b></p>
+        <div class="folha__dados">
+          <div class="field"><label for="f-carro">Carro e ano</label><input id="f-carro" name="carro" type="text" autocomplete="off" required aria-describedby="f-carro-err"><p class="field__error" id="f-carro-err" hidden>Escreva o modelo e o ano, como Onix 2019.</p></div>
+          <div class="field"><label for="f-dia">Dia preferido</label><input id="f-dia" name="dia" type="text" autocomplete="off" required aria-describedby="f-dia-err"><p class="field__error" id="f-dia-err" hidden>Escreva o dia que prefere trazer o carro.</p></div>
+          <div class="field"><label for="f-name">Nome</label><input id="f-name" name="nome" type="text" autocomplete="name" required aria-describedby="f-name-err"><p class="field__error" id="f-name-err" hidden>Escreva seu nome.</p></div>
+          <div class="field"><label for="f-tel">WhatsApp</label><input id="f-tel" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err"><p class="field__error" id="f-tel-err" hidden>Escreva um número com DDD.</p></div>
+        </div>
+        <div class="folha__envio"><button class="btn btn--primary" type="submit">Pedir agendamento</button><p>A oficina confirma o dia pelo WhatsApp.</p></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
     </div>
   </section>
 </main>
 
-<footer class="footer closing footer--visit ground-inverse" id="contact" aria-labelledby="close-h">
+<footer class="fim fim--chao ground-inverse">
+  
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Revisão com orçamento antes do serviço</h2><p class="t-lead">De segunda a sábado, no Boa Vista.</p></div>
-        <a class="btn btn--primary" href="#agendar">Agendar revisão<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-      </div>
-      <p class="close__word" aria-hidden="true">Biela</p>
+    <div class="fim__linha">
+      <a class="nav__logo" href="#top" aria-label="Oficina Biela, início">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="7.5" cy="24.5" r="5.5" fill="currentColor"/><circle cx="7.5" cy="24.5" r="2.2" fill="var(--bg)"/><circle cx="24.5" cy="7.5" r="4" fill="currentColor"/><circle cx="24.5" cy="7.5" r="1.6" fill="var(--bg)"/><path d="M10.2 18.6 18.6 10.2l3.2 3.2-8.4 8.4z" fill="currentColor"/></svg>
+      <span class="logo-name">Biela</span>
+    </a>
+      <address>Boa Vista<br>Joinville<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Boa%20Vista%2C%20Joinville%20SC">Traçar rota</a></address>
+      <p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 12h<br>Domingo, fechado</p>
+      <p><a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-oficina-biela-rodape" href="https://wa.me/5547988178968">Quero um site assim</a></p>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <address class="footer__address">Boa Vista, Joinville</address>
-          <p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boa%20Vista%2C%20Joinville%20SC">Traçar rota</a></p>
-        </div>
-        <div class="span-6 start-7 stack-4">
-          <h3>Horário</h3>
-          <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt data-days="mon-fri">Segunda a sexta</dt><dd>8h às 18h</dd><dt data-days="sat">Sábado</dt><dd>8h às 12h</dd><dt data-days="sun">Domingo</dt><dd>Fechado</dd></dl>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Oficina Biela, projeto conceito de Luiz Vinicius &nbsp; <a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-oficina-biela-rodape" href="https://wa.me/5547988178968">Quero um site assim</a> &nbsp; <a href="../privacidade/">Política de privacidade</a></span>
-        <details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Mustafa Sheikhmouss (oficina, motor e elevadores), Wenhao Wang (oficina com porta de vidro), Tim Mossholder (troca de óleo), Toby Hall (freio), SL Autowerkes (carro no elevador), RN Studiox Official (scanner), Markus Spiske (chaves) e Jimmy Nilsson Masth (pneu), no Unsplash, sob a Licença Unsplash.</p></details>
-      </div>
-    </div>
+    <div class="fim__legal"><span>&copy; 2026 Oficina Biela, projeto conceito de Luiz Vinicius. <a href="../privacidade/">Política de privacidade</a></span><details class="credits"><summary>Fotos via Unsplash</summary><p>Fotos de Mustafa Sheikhmouss (oficina, motor e elevadores), Wenhao Wang (oficina com porta de vidro), Tim Mossholder (troca de óleo), Toby Hall (freio), SL Autowerkes (carro no elevador), RN Studiox Official (scanner), Markus Spiske (chaves) e Jimmy Nilsson Masth (pneu), no Unsplash, sob a Licença Unsplash.</p></details></div>
   </div>
 </footer>
 
@@ -340,6 +393,28 @@
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
+<script>
+/* a ordem de serviço soma a mão de obra; a biela empurra o pistão conforme a página rola */
+(() => {
+  const folha = document.querySelector('.folha'), soma = document.querySelector('[data-soma]'), caixas = [...document.querySelectorAll('.folha__servicos input')];
+  const conta = () => { const t = caixas.filter(c => c.checked).reduce((a, c) => a + Number(c.dataset.preco), 0); soma.textContent = t ? 'R$ ' + t.toLocaleString('pt-BR') : 'A combinar'; };
+  caixas.forEach(c => c.addEventListener('change', conta)); folha.addEventListener('reset', () => setTimeout(conta)); conta();
+  const m = document.querySelector('.motor'); if (!m || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const braco = m.querySelector('[data-manivela]'), haste = m.querySelector('[data-haste]'), pino = m.querySelector('[data-pino]'), pistao = m.querySelector('[data-pistao]');
+  const R = 42, L = 170; let marcado = false;
+  const gira = () => {
+    marcado = false; const r = m.getBoundingClientRect(); if (r.bottom < -80 || r.top > innerHeight + 80) return;
+    const a = scrollY / 95, x = 76 + R * Math.cos(a), y = 75 + R * Math.sin(a), px = x + Math.sqrt(L * L - (y - 75) ** 2);
+    braco.setAttribute('transform', `rotate(${a * 180 / Math.PI} 76 75)`); haste.setAttribute('d', `M${x} ${y} ${px} 75`);
+    pino.setAttribute('cx', x); pino.setAttribute('cy', y); pistao.setAttribute('transform', `translate(${px - 288} 0)`);
+  };
+  addEventListener('scroll', () => { if (!marcado) { marcado = true; requestAnimationFrame(gira); } }, { passive: true }); gira();
+})();
+</script>
+<script>
+/* no celular, a barra fixa sai quando o formulário do fim aparece */
+(() => { const f = document.querySelector('.os'), r = document.documentElement; if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => r.classList.toggle('no-fecho', e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '0px 0px -25% 0px' }).observe(f); })();
+</script>
 <script defer src="/js/lv.js"></script>
 </body>
 </html>

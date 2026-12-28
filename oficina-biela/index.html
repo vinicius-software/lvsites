@@ -86,6 +86,21 @@
   main > section.section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto; }
   @media (max-width: 639px) { main > section.section:not(.hero):not([data-moment]), footer.closing { padding: 72px 0 80px; } }
   #servicos, #agendar { padding-bottom: 128px; }
+  /* the hours card ends level with its photograph */
+  @media (min-width: 1024px) { #visit .grid--top { align-items: stretch; } #visit .visit--card { display: flex; flex-direction: column; } #visit .visit__rows { margin-top: auto; } }
+  /* the map: edge to edge, in the greys of the concrete floor */
+  .mapa { margin: var(--s-8, 64px) 0 -120px; height: 380px; overflow: hidden; background: var(--p-surface); }
+  .mapa iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.06); }
+  /* what clients say: read like the workshop's service sheet, the car first */
+  .fichas { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .ficha { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; padding: var(--s-6) 0; border-bottom: 1px solid var(--line-strong); }
+  .ficha__carro { grid-column: 1 / span 3; }
+  .ficha__carro b { display: block; font: 600 22px/28px var(--font-display); }
+  .ficha__carro span, .ficha cite { font-style: normal; font-size: var(--t-small); color: var(--muted); }
+  .ficha blockquote { grid-column: 4 / span 7; margin: 0; font-size: clamp(20px, 1.75vw, 25px); line-height: 1.42; text-wrap: pretty; }
+  .ficha cite { grid-column: 11 / span 2; text-align: right; }
+  @media (max-width: 1023px) { .ficha { row-gap: var(--s-3); } .ficha > * { grid-column: 1 / -1 !important; } .ficha cite { text-align: left; } }
+  @media (max-width: 639px) { .mapa { height: 300px; margin-bottom: -80px; } }
   /* the hero: the photograph takes what the words leave of the first screen */
   .hero--place { --photo: max(360px, calc(100svh - var(--nav) - 240px)); }
   @media (max-width: 1023px) { .hero--place { --photo: min(56vw, 46svh); } }
@@ -163,7 +178,7 @@
         <div class="visit__cols">
           <div class="visit__col stack-4">
             <address class="visit__address">Boa Vista<br>Joinville</address>
-            <a class="link" href="https://www.openstreetmap.org/search?query=Boa%20Vista%20Joinville">Ver a região</a>
+            <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boa%20Vista%2C%20Joinville%20SC">Traçar rota</a>
           </div>
           <div class="visit__col">
             <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt data-days="mon-fri">Segunda a sexta</dt><dd>8h às 18h</dd><dt data-days="sat">Sábado</dt><dd>8h às 12h</dd><dt data-days="sun">Domingo</dt><dd>Fechado</dd></dl>
@@ -177,6 +192,7 @@
       <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="img/orcamento.webp" alt="Oficina ampla com porta de vidro, dois carros no box e um mecânico na bancada" loading="lazy" data-source="stand-in" data-subject="a oficina vista da porta"></figure>
       </div>
     </div>
+    <div class="mapa"><iframe title="Mapa do bairro Boa Vista, em Joinville" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Boa%20Vista%2C%20Joinville%20SC&amp;z=15&amp;output=embed"></iframe></div>
   </section>
 
   <section class="section ground-surface" id="servicos" aria-labelledby="servicos-h">
@@ -231,6 +247,17 @@
           <p>O carro volta revisado, com a nota de cada peça e as peças velhas no porta-malas, se você quiser levar.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section" id="clientes" aria-labelledby="clientes-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="clientes-h">Quem já deixou o carro aqui</h2><p class="note">Depoimentos de exemplo.</p></div>
+      <ul class="fichas">
+        <li class="ficha"><p class="ficha__carro"><b>Onix 2019</b><span>Pastilhas dianteiras</span></p><blockquote>“Recebi a foto da pastilha gasta antes de decidir. Vi o desgaste e autorizei na hora.”</blockquote><cite>Marcos V.</cite></li>
+        <li class="ficha"><p class="ficha__carro"><b>Corolla 2015</b><span>Correia dentada</span></p><blockquote>“O orçamento veio com duas opções de peça e o preço de cada uma. Escolhi sem ninguém me empurrar a mais cara.”</blockquote><cite>Eliane B.</cite></li>
+        <li class="ficha"><p class="ficha__carro"><b>HB20 2021</b><span>Revisão completa</span></p><blockquote>“Deixei às oito e busquei às cinco, com as peças velhas no porta-malas.”</blockquote><cite>Jonas P.</cite></li>
+      </ul>
     </div>
   </section>
 
@@ -292,7 +319,7 @@
       <div class="grid">
         <div class="span-6 stack-4">
           <address class="footer__address">Boa Vista, Joinville</address>
-          <p><a class="link" href="https://www.openstreetmap.org/search?query=Boa%20Vista%20Joinville">Ver a região</a></p>
+          <p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boa%20Vista%2C%20Joinville%20SC">Traçar rota</a></p>
         </div>
         <div class="span-6 start-7 stack-4">
           <h3>Horário</h3>

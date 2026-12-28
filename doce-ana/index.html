@@ -106,6 +106,26 @@
   .credits[open] > summary::after { content: "Ocultar"; }
   @media (min-width: 640px) { [data-place="visit"] .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
   .hours dd { white-space: nowrap; }
+  /* sections end where their content ends: no screen-tall empty grounds between them (the moment keeps its own height) */
+  main > section.section:not(.hero):not([data-moment]) { height: auto !important; min-height: 0 !important; padding: 104px 0 112px; }
+  main > section.section:not(.hero):not([data-moment]) > .wrap { height: auto; }
+  @media (max-width: 639px) { main > section.section:not(.hero):not([data-moment]) { padding: 64px 0 72px; } }
+  /* the hours card ends level with its photograph */
+  @media (min-width: 1024px) { #visit .grid--top { align-items: stretch; } #visit .visit--card { display: flex; flex-direction: column; } #visit .visit__rows { margin-top: auto; } }
+  /* the map: under the district's name, softened to sit on the icing pink */
+  .mapa { margin: var(--gutter) 0 0; height: 340px; border-radius: var(--r-lg); overflow: hidden; background: var(--p-surface); }
+  .mapa iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.7); }
+  /* what clients say: each voice beside the order it talks about, stepping down the chocolate ground */
+  .recados { display: grid; gap: var(--s-7); }
+  .recado { margin: 0; display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: var(--s-6); align-items: center; width: min(100%, 860px); }
+  .recado:nth-child(2) { margin-left: 16.66%; }
+  .recado:nth-child(3) { margin-left: 33.33%; width: min(66.66%, 860px); }
+  .recado img { display: block; width: 168px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .recado blockquote { margin: 0 0 var(--s-3); font: italic 400 clamp(24px, 2.5vw, 34px)/1.24 var(--font-display); font-variation-settings: 'SOFT' 100; letter-spacing: -0.01em; text-wrap: pretty; }
+  .recado figcaption { font-size: var(--t-small); color: var(--muted); }
+  .recado figcaption b { font-weight: 600; color: var(--ink); }
+  @media (max-width: 1023px) { .recado:nth-child(n) { margin-left: 0; width: 100%; } }
+  @media (max-width: 639px) { .mapa { height: 280px; } .recado { grid-template-columns: 88px minmax(0, 1fr); column-gap: var(--s-4); align-items: start; } .recado img { width: 88px; } .recado blockquote { font-size: 21px; } }
   /* footer sized to its content: on short laptop screens the closing photo was squeezed to a thin strip */
   footer.closing { height: auto !important; min-height: 0 !important; padding: 112px 0 64px; }
   footer.closing > .wrap { height: auto; }
@@ -157,14 +177,14 @@
     <div class="wrap">
       <div class="visit-head">
         <h2 id="visit-h">Onde estamos</h2>
-        <p class="type-moment"><a href="https://www.openstreetmap.org/search?query=Am%C3%A9rica%20Joinville">Bairro América, Joinville</a></p>
+        <p class="type-moment"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Am%C3%A9rica%2C%20Joinville%20SC">Bairro América, Joinville</a></p>
       </div>
       <div class="grid grid--top">
         <div class="visit visit--card span-6">
           <div class="visit__cols">
             <div class="visit__col stack-4">
               <address class="visit__address">Retirada no<br>bairro América</address>
-              <a class="link" href="https://www.openstreetmap.org/search?query=Am%C3%A9rica%20Joinville">Ver no mapa</a>
+              <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Am%C3%A9rica%2C%20Joinville%20SC">Traçar rota</a>
             </div>
             <div class="visit__col">
               <dl class="hours" data-tz="America/Sao_Paulo" data-assumed><dt data-days="tue-fri">Terça a sexta</dt><dd>9h às 18h</dd><dt data-days="sat">Sábado</dt><dd>9h às 14h</dd><dt data-days="sun,mon">Domingo e segunda</dt><dd>Fechado</dd></dl>
@@ -177,6 +197,7 @@
         </div>
         <figure class="pl-photo pl-photo--end span-6 start-7" data-moment="picture-develops" style="--pl-r: 1.3333; --pos: 50% 40%"><img src="img/mesa.webp" alt="Cupcakes rosa e brancos sobre uma bancada de madeira com sacos de confeitar" loading="lazy" data-source="stand-in" data-subject="a bancada"></figure>
       </div>
+      <div class="mapa"><iframe title="Mapa do bairro América, em Joinville" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Am%C3%A9rica%2C%20Joinville%20SC&amp;z=15&amp;output=embed"></iframe></div>
     </div>
   </section>
 
@@ -240,6 +261,17 @@
       </div>
     </div>
   </section>
+  <section class="section ground-inverse" id="recados" aria-labelledby="recados-h">
+    <div class="wrap">
+      <div class="head-row"><h2 id="recados-h">Depois da festa</h2><p class="note">Depoimentos de exemplo.</p></div>
+      <div class="recados">
+        <figure class="recado"><img src="img/kit.webp" alt="" loading="lazy" style="object-position: 50% 55%"><div><blockquote>“Veio tudo montado. Só precisei abrir a caixa e acender a vela.”</blockquote><figcaption><b>Carla T.</b> · kit festa para 20 pessoas</figcaption></div></figure>
+        <figure class="recado"><img src="img/casamento.webp" alt="" loading="lazy"><div><blockquote>“Mandei uma foto torta do bolo que a gente queria. Acertaram até o tom das flores.”</blockquote><figcaption><b>Bianca e Rafael</b> · bolo de casamento</figcaption></div></figure>
+        <figure class="recado"><img src="img/aniversario.webp" alt="" loading="lazy" style="object-position: 50% 65%"><div><blockquote>“O de ninho com morango acabou antes da minha segunda fatia.”</blockquote><figcaption><b>Simone W.</b> · bolo de aniversário</figcaption></div></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="perguntas" aria-labelledby="perguntas-h">
     <div class="wrap">
       <div class="head-row"><h2 id="perguntas-h">Perguntas frequentes</h2><p class="note">Ficou outra dúvida? Conte no pedido.</p></div>
@@ -298,7 +330,7 @@
           </a>
           <p class="footer__lede">Bolos e doces por encomenda no bairro América, em Joinville.</p>
         </div>
-        <div class="span-3 footer__col"><h3>Onde estamos</h3><ul><li><a href="https://www.openstreetmap.org/search?query=Am%C3%A9rica%20Joinville">Bairro América, Joinville</a></li><li><a href="#visit">Horários</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Onde estamos</h3><ul><li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Am%C3%A9rica%2C%20Joinville%20SC">Bairro América, Joinville</a></li><li><a href="#visit">Horários</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Navegue</h3><ul><li><a href="#vitrine">Doces e preços</a></li><li><a href="#encomendas">Encomendas</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Site</h3><ul><li><a data-umami-event="WhatsApp" data-umami-event-botao="exemplo-doce-ana-rodape" href="https://wa.me/5547988178968">Quero um site assim</a></li></ul></div>
       </div>
